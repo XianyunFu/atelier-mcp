@@ -48,6 +48,16 @@ Every tool returns structured data **and** a human-readable Chinese summary.
 
 ---
 
+## Three ways to use it
+
+Three sentences cover most of the work. Pick the one that matches what you want, and the agent calls the tools named beside it.
+
+- **Use the colors as they are.** Say: "Extract the colours from this painting and write CSS variables." Tools: `extract_palette`, then `design_tokens`.
+- **Borrow a feeling.** Say: "Extract the colours from this painting, shift them to a sakura mood, and write CSS variables." Tools: `extract_palette`, `palette_variants`, `design_tokens`.
+- **Check the rules only.** Say: "Check this page against the design rules." Tools: `get_design_rules` and/or `review_ui`.
+
+---
+
 ## 🌸 Demo: Almond Blossom → sakura
 
 One sentence to your agent: "Extract the colours from this painting, shift them to a sakura mood, and write CSS variables."
@@ -77,7 +87,7 @@ Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7
 Requires **Node.js 22** or newer.
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/XianyunFu/atelier-mcp.git
 cd atelier-mcp
 npm install
 npm run build

@@ -49,6 +49,16 @@
 
 ---
 
+## 三种用法
+
+多数时候，一句话就够了。选对你要的那一种，agent 会调用旁边写明的工具。
+
+- **直接用图里的颜色，不改情绪。** 对 agent 说：「提取这幅画的颜色，写成 CSS 变量。」调用：`extract_palette`，然后 `design_tokens`。
+- **借一种情绪，把色板转过去。** 对 agent 说：「提取这幅画的颜色，转成樱花情绪，再写成 CSS 变量。」调用：`extract_palette`、`palette_variants`、`design_tokens`。
+- **只检查设计规则。** 对 agent 说：「按设计规则检查这个页面。」调用：`get_design_rules` 和/或 `review_ui`。
+
+---
+
 ## 🌸 示范：杏花 → 樱花
 
 对 agent 说一句话：「提取这幅画的颜色，转成樱花情绪，再写成 CSS 变量。」
@@ -78,7 +88,7 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 需要 **Node.js 22** 或更新版本。
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/XianyunFu/atelier-mcp.git
 cd atelier-mcp
 npm install
 npm run build
