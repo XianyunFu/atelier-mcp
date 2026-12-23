@@ -89,6 +89,14 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 
 梵高博物馆，阿姆斯特丹（梵高基金会）
 
+### 白藤与教堂 → 规则检查
+
+![规则检查前](examples/wisteria-review-before.png)
+
+![规则检查后](examples/wisteria-review-after.png)
+
+白藤与教堂的照片保留抽出的原色；`review_ui` 查出卡片间距不一、正文对比不足、三个主色互相抢戏，再按建议一条条改完。完整案例见 [examples/rules-review.md](examples/rules-review.md)。
+
 ---
 
 ## 📦  安装

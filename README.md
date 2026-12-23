@@ -88,6 +88,14 @@ Van Gogh's Almond Blossom, kept in its original colors: sky #55A4A7, sea #398F98
 
 Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
 
+### Wisteria and church → rules review
+
+![Wisteria review before](examples/wisteria-review-before.png)
+
+![Wisteria review after](examples/wisteria-review-after.png)
+
+A photo of white wisteria and a church kept its original colors; `review_ui` caught uneven card gaps, weak body contrast, and three fighting main colors, then the page was fixed one rule at a time. Full case: [examples/rules-review.md](examples/rules-review.md)
+
 ---
 
 ## 📦 Installation
