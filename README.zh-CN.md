@@ -23,7 +23,7 @@
 
 ---
 
-## 为什么是 Atelier？
+## 🎨 为什么是 Atelier？
 
 多数 agent 会写 CSS，却很少能看着一张照片，判断哪六个颜色真正该上页面。
 
@@ -35,7 +35,7 @@
 
 ---
 
-## 工具
+## 🧰 工具
 
 | 工具 | 做什么 |
 | --- | --- |
@@ -47,7 +47,15 @@
 
 ---
 
-## 安装
+## 🌸 示范：杏花 → 樱花
+
+对 agent 说一句话：「提取这幅画的颜色，转成樱花情绪，再写成 CSS 变量。」
+
+Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%、树干 #273026 占 5%），palette_variants 把它变成樱花色系（雾白 #fef4f7、花瓣 #f2dae1、盛开 #c87b94、深樱 #a25371、嫩叶 #9bb196），design_tokens 写成可直接粘贴的 CSS 变量，review_ui 再对照 20 条设计规则检查——它在人看到之前就抓到了一处间距不一致（16px 与 8px）。
+
+---
+
+## 📦  安装
 
 需要 **Node.js 22** 或更新版本。
 
@@ -80,7 +88,7 @@ node dist/index.js demo ./cover.png
 
 ---
 
-## 配置 MCP
+## 🔌 配置 MCP
 
 把 `/absolute/path/to/atelier-mcp/dist/index.js` 换成你机器上的路径。发布之后，可以把 command 换成 `npx`，args 换成 `["-y", "atelier-mcp"]`。
 
@@ -153,7 +161,7 @@ claude mcp add --transport stdio atelier -- node /absolute/path/to/atelier-mcp/d
 
 ---
 
-## 示例对话
+## 🌸 示例对话
 
 > **你：** 看看 `covers/harbor.jpg`，给笔记应用做一套克制的色板。
 >
@@ -163,7 +171,7 @@ claude mcp add --transport stdio atelier -- node /absolute/path/to/atelier-mcp/d
 
 ---
 
-## 本地开发
+## 🔧 本地开发
 
 ```bash
 npm install
@@ -178,6 +186,6 @@ stdio 服务的日志走 stderr。stdout 留给协议本身。
 
 ---
 
-## 许可
+## 📄 许可
 
 MIT
