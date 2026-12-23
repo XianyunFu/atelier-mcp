@@ -1,0 +1,185 @@
+<div align="center">
+
+# Atelier MCP
+
+**给 AI 编程 agent 用的审美工具箱。**
+
+让会写代码的 agent 也长出一点设计眼光：从图片里抽出真实色板，
+按情绪做出三组变体，再写成可以直接粘贴的设计变量。
+
+![version](https://img.shields.io/badge/version-0.1.0-blue)
+![node](https://img.shields.io/badge/node-%E2%89%A522-lightgrey)
+![mcp](https://img.shields.io/badge/MCP-stdio-purple)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+**简体中文** · [English](README.md)
+
+<!-- 宣传图占位：成图放到 assets/showcase.jpg 后，取消下一行注释。 -->
+<!-- ![Atelier MCP — 给 AI agent 的审美层](assets/showcase.jpg) -->
+
+> 宣传图占位 · `assets/showcase.jpg`
+
+</div>
+
+> Atelier 不靠提示词空想颜色。它先读像素，再像设计师那样说话。
+
+---
+
+## 为什么是 Atelier？
+
+多数 agent 会写 CSS，却很少能看着一张照片，判断哪六个颜色真正该上页面。
+
+- **真像素** — `extract_palette` 用纯 JavaScript 解码图片，在 CIELAB 里聚类，不靠文件名猜颜色
+- **情绪，不是乱洗牌** — `palette_variants` 走互补、邻近、明度阶梯，再按情绪轻轻偏色
+- **能直接粘贴的变量** — `design_tokens` 写出 CSS 变量、Tailwind 色板，或 Obsidian 主题片段
+- **一张看得见的色卡** — `atelier demo <图片>` 在终端用 ANSI 真彩色块打印色板
+- **不用原生编译** — 图片解码用 Jimp，不依赖 `sharp`，也不走 node-gyp
+
+---
+
+## 工具
+
+| 工具 | 做什么 |
+| --- | --- |
+| `extract_palette` | 读取本地路径或 URL，返回 HEX / RGB / HSL / 占比，并附一句中文小结 |
+| `palette_variants` | 输入 HEX 色值和情绪词（`restrained`、`sakura`、`deep-sea`、`warm`），给出 3 组变体 |
+| `design_tokens` | 把 HEX 色值写成 `css`、`tailwind` 或 `obsidian` 片段 |
+
+每个工具都会同时给出结构化数据，以及一段给人看的中文小结。
+
+---
+
+## 安装
+
+需要 **Node.js 22** 或更新版本。
+
+```bash
+git clone <this-repo>
+cd atelier-mcp
+npm install
+npm run build
+```
+
+然后让 agent 指向构建后的入口：
+
+```bash
+node /absolute/path/to/atelier-mcp/dist/index.js
+```
+
+包装发布之后：
+
+```bash
+npx -y atelier-mcp
+```
+
+不经过 agent，也可以先在终端看色卡：
+
+```bash
+npx atelier demo ./cover.png
+# 或者用本地构建：
+node dist/index.js demo ./cover.png
+```
+
+---
+
+## 配置 MCP
+
+把 `/absolute/path/to/atelier-mcp/dist/index.js` 换成你机器上的路径。发布之后，可以把 command 换成 `npx`，args 换成 `["-y", "atelier-mcp"]`。
+
+### Grok Build
+
+Agents 窗口 — 项目文件 `.cursor/mcp.json`，或全局 `~/.cursor/mcp.json`：
+
+```json
+{
+  "mcpServers": {
+    "atelier": {
+      "command": "node",
+      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+终端界面：
+
+```bash
+grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+```
+
+或写进 `~/.grok/config.toml`：
+
+```toml
+[mcp_servers.atelier]
+command = "node"
+args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
+```
+
+### Cursor
+
+JSON 与 Grok Build Agents 窗口相同。保存到项目里的 `.cursor/mcp.json`，或全局的 `~/.cursor/mcp.json`，然后重新加载。
+
+```json
+{
+  "mcpServers": {
+    "atelier": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+### Claude Code
+
+项目文件 `.mcp.json`：
+
+```json
+{
+  "mcpServers": {
+    "atelier": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+或用命令行：
+
+```bash
+claude mcp add --transport stdio atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+```
+
+---
+
+## 示例对话
+
+> **你：** 看看 `covers/harbor.jpg`，给笔记应用做一套克制的色板。
+>
+> **Agent：** 先调用 `extract_palette` 读图，再用情绪 `restrained` 调用 `palette_variants`，最后用 `css` 格式调用 `design_tokens`。
+>
+> **Atelier：** 这张图的主色是深海蓝，约占画面的 41%。邻近色收得很近，适合长时间阅读的文档和笔记，颜色几乎退到纸后面。
+
+---
+
+## 本地开发
+
+```bash
+npm install
+npm run build
+npm test
+npm run inspect
+```
+
+`npm test` 会先构建服务，用一张已知色块图核对抽色和占比，再通过 MCP 客户端和 MCP Inspector 命令行调用全部三个工具。
+
+stdio 服务的日志走 stderr。stdout 留给协议本身。
+
+---
+
+## 许可
+
+MIT
