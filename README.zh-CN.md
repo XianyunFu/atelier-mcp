@@ -57,6 +57,16 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 
 ---
 
+## 🖼️ 案例展示
+
+### 睡莲 → 深海
+
+![深海预览](examples/deep-sea-preview-desktop.png)
+
+莫奈的睡莲被拉成深海明度阶梯：雾 #E7EEEE、雾灰 #BCC1C7、潮汐 #87A0A0、海带 #507271、墨 #2F3237。正文对比度约 10.9:1。完整案例链接到 [examples/deep-sea.md](examples/deep-sea.md)。
+
+---
+
 ## 📦  安装
 
 需要 **Node.js 22** 或更新版本。

@@ -56,6 +56,16 @@ Atelier extracts the real palette (#5b8a8c sky 31%, #d8dcc0 petal 8%, #273026 ba
 
 ---
 
+## 🖼️ Examples
+
+### Water lilies → deep-sea
+
+![Deep-sea preview](examples/deep-sea-preview-desktop.png)
+
+Monet's water lilies, pulled into a deep-sea ladder: mist #E7EEEE, fog #BCC1C7, tide #87A0A0, kelp #507271, ink #2F3237. Body contrast ≈ 10.9:1. Full case: [examples/deep-sea.md](examples/deep-sea.md)
+
+---
+
 ## 📦 Installation
 
 Requires **Node.js 22** or newer.
