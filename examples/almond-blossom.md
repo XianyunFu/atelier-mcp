@@ -1,6 +1,6 @@
 # Almond Blossom → original colors
 
-Atelier case for Van Gogh's Almond Blossom. Colors come from the built Atelier package (`extract_palette`, `design_tokens`). No HEX values were invented, and `palette_variants` was not called.
+Atelier case for Van Gogh's Almond Blossom. Colors come from the built Atelier package (`extract_palette`, `design_tokens`). The six extracted HEX values stay as they were. `palette_variants` was not called.
 
 Credit: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
 
@@ -30,16 +30,17 @@ These six HEX values were passed straight to `design_tokens`. The mood was left 
 
 ## CSS variables
 
-Written by `design_tokens` with format `css` from the original extracted HEX list. Saved in [`examples/almond-blossom.css`](almond-blossom.css). Preview: [`preview-almond-blossom.html`](../preview-almond-blossom.html). The existing deep-sea preview stays at [`preview.html`](../preview.html). The Great Wave preview stays at [`preview-great-wave.html`](../preview-great-wave.html).
+`design_tokens` with format `css` first wrote petal `#BDC6AC` as `--atelier-bg` and a slightly darker olive `#B6BFA6` as `--atelier-surface`. Those large fills read yellow-olive on the preview, so the page and cards now use pale cyan mixed from sky `#55A4A7` toward white. Petal cream stays as a small chip accent. Olive `#8D9B78` stays on its swatch. Saved in [`examples/almond-blossom.css`](almond-blossom.css). Preview: [`preview-almond-blossom.html`](../preview-almond-blossom.html). The existing deep-sea preview stays at [`preview.html`](../preview.html). The Great Wave preview stays at [`preview-great-wave.html`](../preview-great-wave.html).
 
 ```css
 :root {
-  --atelier-bg: #BDC6AC;
-  --atelier-surface: #B6BFA6;
-  --atelier-border: #A6B198;
-  --atelier-muted: #62735F;
+  --atelier-bg: #EBF1F1;
+  --atelier-surface: #F5F8F8;
+  --atelier-border: #D5DBD8;
+  --atelier-muted: #748379;
   --atelier-text: #2B402F;
   --atelier-accent: #398F98;
+  --atelier-cream: #BDC6AC;
   --atelier-swatch-1: #55A4A7;
   --atelier-swatch-2: #398F98;
   --atelier-swatch-3: #8D9B78;
@@ -51,15 +52,16 @@ Written by `design_tokens` with format `css` from the original extracted HEX lis
 
 | Variable | Role |
 | --- | --- |
-| `--atelier-bg` | page background, petal `#BDC6AC` |
-| `--atelier-surface` | cards and panels |
+| `--atelier-bg` | page background, pale cyan `#EBF1F1` mixed from sky `#55A4A7` |
+| `--atelier-surface` | cards and panels, pale near-white cyan `#F5F8F8` |
 | `--atelier-border` | hairlines |
 | `--atelier-muted` | quiet UI, shown as a swatch |
 | `--atelier-text` | body copy and the filled button, bark `#2B402F` |
-| `--atelier-accent` | sea accent for chips, focus, and the sea swatch |
+| `--atelier-accent` | sea accent for focus rings and the sea swatch |
+| `--atelier-cream` | petal cream `#BDC6AC`, used only on the small chips |
 | `--atelier-swatch-1` … `--atelier-swatch-6` | the six original extracted colors |
 
-`design_tokens` assigned the lightest extracted color, petal `#BDC6AC`, as the background and the darkest extracted color, bark `#2B402F`, as the text. Body contrast measures about 6.31:1, above the 4.5:1 floor, so the role assignment stayed as the tool wrote it. No new hues were added.
+`design_tokens` had assigned the lightest extracted color, petal `#BDC6AC`, as the background and the darkest extracted color, bark `#2B402F`, as the text. That pairing measured about 6.31:1. The preview now puts bark on pale cyan cards `#F5F8F8` (about 10.48:1) and on the pale cyan page `#EBF1F1` (about 9.79:1). Petal chips keep bark labels at about 6.31:1. Olive stays inside the olive swatch instead of covering the page.
 
 ## Preview screenshots
 
@@ -85,10 +87,10 @@ Measured screenshot margins:
 
 | Screenshot | Left | Right | Top | Sharpness |
 | --- | --- | --- | --- | --- |
-| `almond-blossom-preview-desktop.png` | 80px | 80px | 32px | 825.9 |
-| `almond-blossom-preview-mobile.png` | 48px | 48px | 64px | 638.6 |
-| `almond-blossom-preview-interaction.png` | 80px | 80px | 32px | 821.0 |
+| `almond-blossom-preview-desktop.png` | 80px | 80px | 32px | 1663.4 |
+| `almond-blossom-preview-mobile.png` | 48px | 48px | 64px | 1133.2 |
+| `almond-blossom-preview-interaction.png` | 80px | 80px | 32px | 1613.6 |
 
-`--atelier-muted` (`#62735F`) stays in the token file. Small captions on the preview use `--atelier-text` instead, because muted on the petal background is about 2.86:1. Sea `--atelier-accent` (`#398F98`) stays on chips, focus rings, and the sea swatch; it is about 2.13:1 on petal, so it is not used for body copy. The filled button uses petal labels on bark `--atelier-text`.
+`--atelier-muted` (`#748379`) stays in the token file. Small captions on the preview use `--atelier-text` instead, because muted on the pale cyan page is about 3.49:1. Sea `--atelier-accent` (`#398F98`) stays on focus rings and the sea swatch; it is about 3.59:1 on the pale cyan cards, so it is not used for body copy. The filled button uses pale cyan labels on bark `--atelier-text`. Petal `#BDC6AC` is the chip fill.
 
 Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)

@@ -68,12 +68,6 @@ Atelier extracts the real palette (#5b8a8c sky 31%, #d8dcc0 petal 8%, #273026 ba
 
 ## 🖼️ Examples
 
-### Water lilies → deep-sea
-
-![Deep-sea preview](examples/deep-sea-preview-desktop.png)
-
-Monet's water lilies, pulled into a deep-sea ladder: mist #E7EEEE, fog #BCC1C7, tide #87A0A0, kelp #507271, ink #2F3237. Body contrast ≈ 10.9:1. Full case: [examples/deep-sea.md](examples/deep-sea.md)
-
 ### The Great Wave → restrained
 
 ![Great Wave preview](examples/great-wave-preview-desktop.png)
@@ -84,7 +78,7 @@ Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7
 
 ![Almond Blossom preview](examples/almond-blossom-preview-desktop.png)
 
-Van Gogh's Almond Blossom, kept in its original colors: sky #55A4A7, sea #398F98, olive #8D9B78, petal #BDC6AC, leaf #547760, bark #2B402F. Full case: [examples/almond-blossom.md](examples/almond-blossom.md)
+Van Gogh's Almond Blossom, kept in its original colors: sky #55A4A7, sea #398F98, olive #8D9B78, petal #BDC6AC, leaf #547760, bark #2B402F. The preview cards sit on pale cyan #F5F8F8 over a pale cyan page #EBF1F1; petal stays a small chip accent. Full case: [examples/almond-blossom.md](examples/almond-blossom.md)
 
 Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
 

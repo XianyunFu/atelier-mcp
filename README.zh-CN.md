@@ -69,12 +69,6 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 
 ## 🖼️ 案例展示
 
-### 睡莲 → 深海
-
-![深海预览](examples/deep-sea-preview-desktop.png)
-
-莫奈的睡莲被拉成深海明度阶梯：雾 #E7EEEE、雾灰 #BCC1C7、潮汐 #87A0A0、海带 #507271、墨 #2F3237。正文对比度约 10.9:1。完整案例链接到 [examples/deep-sea.md](examples/deep-sea.md)。
-
 ### 巨浪 → 克制
 
 ![巨浪预览](examples/great-wave-preview-desktop.png)
@@ -85,7 +79,7 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 
 ![杏花预览](examples/almond-blossom-preview-desktop.png)
 
-梵高的杏花保留画中原色：天空 #55A4A7、海水 #398F98、橄榄 #8D9B78、花瓣 #BDC6AC、叶子 #547760、树皮 #2B402F。完整案例见 [examples/almond-blossom.md](examples/almond-blossom.md)。
+梵高的杏花保留画中原色：天空 #55A4A7、海水 #398F98、橄榄 #8D9B78、花瓣 #BDC6AC、叶子 #547760、树皮 #2B402F。预览卡片铺在浅青近白 #F5F8F8 上，页面底是浅青 #EBF1F1；花瓣色只留作小面积标签点缀。完整案例见 [examples/almond-blossom.md](examples/almond-blossom.md)。
 
 梵高博物馆，阿姆斯特丹（梵高基金会）
 

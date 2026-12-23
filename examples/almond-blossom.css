@@ -1,10 +1,11 @@
 :root {
-  --atelier-bg: #BDC6AC;
-  --atelier-surface: #B6BFA6;
-  --atelier-border: #A6B198;
-  --atelier-muted: #62735F;
+  --atelier-bg: #EBF1F1;
+  --atelier-surface: #F5F8F8;
+  --atelier-border: #D5DBD8;
+  --atelier-muted: #748379;
   --atelier-text: #2B402F;
   --atelier-accent: #398F98;
+  --atelier-cream: #BDC6AC;
   --atelier-swatch-1: #55A4A7;
   --atelier-swatch-2: #398F98;
   --atelier-swatch-3: #8D9B78;
