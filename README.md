@@ -80,6 +80,14 @@ Monet's water lilies, pulled into a deep-sea ladder: mist #E7EEEE, fog #BCC1C7, 
 
 Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7BD, amber #B69D72, olive #70754D, ink #2F372F. Body contrast ≈ 10.6:1. Full case: [examples/great-wave.md](examples/great-wave.md)
 
+### Almond Blossom → original colors
+
+![Almond Blossom preview](examples/almond-blossom-preview-desktop.png)
+
+Van Gogh's Almond Blossom, kept in its original colors: sky #55A4A7, sea #398F98, olive #8D9B78, petal #BDC6AC, leaf #547760, bark #2B402F. Full case: [examples/almond-blossom.md](examples/almond-blossom.md)
+
+Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
+
 ---
 
 ## 📦 Installation

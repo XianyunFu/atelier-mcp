@@ -81,6 +81,14 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 
 葛饰北斋的巨浪被收成克制明度阶梯：浪沫 #EEEFE6、雾 #BDC7BD、琥珀 #B69D72、橄榄 #70754D、墨 #2F372F。正文对比度约 10.6:1。完整案例见 [examples/great-wave.md](examples/great-wave.md)。
 
+### 杏花 → 原色
+
+![杏花预览](examples/almond-blossom-preview-desktop.png)
+
+梵高的杏花保留画中原色：天空 #55A4A7、海水 #398F98、橄榄 #8D9B78、花瓣 #BDC6AC、叶子 #547760、树皮 #2B402F。完整案例见 [examples/almond-blossom.md](examples/almond-blossom.md)。
+
+梵高博物馆，阿姆斯特丹（梵高基金会）
+
 ---
 
 ## 📦  安装
