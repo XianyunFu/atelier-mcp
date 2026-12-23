@@ -14,10 +14,7 @@ invent three mood variants, and paste the result out as design tokens.
 
 [简体中文](README.zh-CN.md) · **English**
 
-<!-- Showcase image placeholder: drop the finished art at assets/showcase.jpg, then uncomment the next line. -->
-<!-- ![Atelier MCP — a taste layer for AI agents](assets/showcase.jpg) -->
-
-> Showcase image placeholder · `assets/showcase.jpg`
+![Atelier MCP](assets/showcase.jpg)
 
 </div>
 
