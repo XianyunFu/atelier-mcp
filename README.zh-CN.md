@@ -65,6 +65,12 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 
 莫奈的睡莲被拉成深海明度阶梯：雾 #E7EEEE、雾灰 #BCC1C7、潮汐 #87A0A0、海带 #507271、墨 #2F3237。正文对比度约 10.9:1。完整案例链接到 [examples/deep-sea.md](examples/deep-sea.md)。
 
+### 巨浪 → 克制
+
+![巨浪预览](examples/great-wave-preview-desktop.png)
+
+葛饰北斋的巨浪被收成克制明度阶梯：浪沫 #EEEFE6、雾 #BDC7BD、琥珀 #B69D72、橄榄 #70754D、墨 #2F372F。正文对比度约 10.6:1。完整案例见 [examples/great-wave.md](examples/great-wave.md)。
+
 ---
 
 ## 📦  安装

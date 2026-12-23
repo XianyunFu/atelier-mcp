@@ -64,6 +64,12 @@ Atelier extracts the real palette (#5b8a8c sky 31%, #d8dcc0 petal 8%, #273026 ba
 
 Monet's water lilies, pulled into a deep-sea ladder: mist #E7EEEE, fog #BCC1C7, tide #87A0A0, kelp #507271, ink #2F3237. Body contrast ≈ 10.9:1. Full case: [examples/deep-sea.md](examples/deep-sea.md)
 
+### The Great Wave → restrained
+
+![Great Wave preview](examples/great-wave-preview-desktop.png)
+
+Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7BD, amber #B69D72, olive #70754D, ink #2F372F. Body contrast ≈ 10.6:1. Full case: [examples/great-wave.md](examples/great-wave.md)
+
 ---
 
 ## 📦 Installation

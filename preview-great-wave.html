@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atelier · The Great Wave → restrained</title>
+    <link rel="stylesheet" href="examples/great-wave.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--atelier-bg);
+        color: var(--atelier-text);
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 32px 0 48px;
+      }
+
+      header.hero {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 24px;
+        align-items: stretch;
+        margin-bottom: 32px;
+      }
+
+      .hero img {
+        width: 240px;
+        height: 224px;
+        object-fit: cover;
+        border: 1px solid var(--atelier-border);
+        border-radius: 8px;
+        background: var(--atelier-surface);
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+        padding: 24px;
+        background: var(--atelier-surface);
+        border: 1px solid var(--atelier-border);
+        border-radius: 8px;
+      }
+
+      .kicker {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--atelier-text);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 32px;
+        line-height: 1.25;
+        font-weight: 600;
+      }
+
+      h2 {
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      h3 {
+        font-size: 18px;
+        line-height: 1.25;
+        font-weight: 600;
+      }
+
+      .lede {
+        max-width: 62ch;
+        font-size: 16px;
+      }
+
+      section {
+        margin-bottom: 32px;
+      }
+
+      .swatch-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .swatch {
+        background: var(--atelier-surface);
+        border: 1px solid var(--atelier-border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .swatch-chip {
+        height: 96px;
+      }
+
+      .swatch-meta {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .swatch-meta strong {
+        font-size: 14px;
+      }
+
+      .swatch-meta span {
+        font-size: 12px;
+        color: var(--atelier-text);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 16px;
+      }
+
+      .card,
+      .panel {
+        background: var(--atelier-surface);
+        border: 1px solid var(--atelier-border);
+        border-radius: 8px;
+        padding: 24px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button,
+      .chip,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--atelier-text);
+        background: var(--atelier-text);
+        color: var(--atelier-bg);
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: transparent;
+        color: var(--atelier-text);
+        border-color: var(--atelier-border);
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--atelier-accent);
+        outline-offset: 2px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: var(--atelier-bg);
+        border: 1px solid var(--atelier-border);
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 14px;
+      }
+
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 14px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--atelier-border);
+        background: var(--atelier-bg);
+        color: var(--atelier-text);
+      }
+
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      .status {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 14px;
+        color: var(--atelier-text);
+      }
+
+      .token-list {
+        display: grid;
+        gap: 8px;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 14px;
+      }
+
+      .token {
+        display: grid;
+        grid-template-columns: 24px 1fr auto;
+        gap: 8px;
+        align-items: center;
+        padding: 8px;
+        border-radius: 8px;
+        background: var(--atelier-bg);
+      }
+
+      .dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        border: 1px solid var(--atelier-border);
+      }
+
+      .note {
+        margin-top: 16px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 800px) {
+        header.hero,
+        .layout,
+        .swatch-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hero img {
+          width: 100%;
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <img src="examples/great-wave.jpg" alt="Hokusai's Great Wave used as the Atelier source" />
+        <div class="hero-copy">
+          <p class="kicker">Atelier case · restrained</p>
+          <h1>The Great Wave, quieted into a restrained ladder</h1>
+          <p class="lede">
+            The palette below is not guessed from the filename. Atelier clustered the painting in CIELAB,
+            shifted those HEX values with <code>palette_variants</code> and mood <code>restrained</code>,
+            then wrote the CSS variables on this page.
+          </p>
+        </div>
+      </header>
+
+      <section>
+        <h2>Restrained swatches</h2>
+        <div class="swatch-row">
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--atelier-swatch-1)"></div>
+            <div class="swatch-meta">
+              <strong>Foam</strong>
+              <span>--atelier-swatch-1 · #EEEFE6</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--atelier-swatch-2)"></div>
+            <div class="swatch-meta">
+              <strong>Mist</strong>
+              <span>--atelier-swatch-2 · #BDC7BD</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--atelier-swatch-3)"></div>
+            <div class="swatch-meta">
+              <strong>Amber</strong>
+              <span>--atelier-swatch-3 · #B69D72</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--atelier-swatch-4)"></div>
+            <div class="swatch-meta">
+              <strong>Olive</strong>
+              <span>--atelier-swatch-4 · #70754D</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--atelier-swatch-5)"></div>
+            <div class="swatch-meta">
+              <strong>Ink</strong>
+              <span>--atelier-swatch-5 · #2F372F</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="layout">
+        <article class="card">
+          <h2>Sample components</h2>
+          <p>
+            Cards, type, and controls all read the same CSS variables. Body copy sits on
+            <code>--atelier-text</code> over <code>--atelier-bg</code>. The filled button uses
+            ink <code>--atelier-text</code> with foam labels, and amber <code>--atelier-accent</code>
+            stays on chips, focus rings, and the amber swatch.
+          </p>
+          <div class="toolbar">
+            <span class="chip">Wave study</span>
+            <span class="chip">Mood · restrained</span>
+            <span class="chip">Variant · lightness-ladder</span>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="open-notes">Open the wave notes</button>
+            <button type="button" class="secondary" id="keep-palette">Keep the original palette</button>
+          </div>
+          <p class="status" id="status">Waiting for a click or a typed note.</p>
+          <label>
+            Note title
+            <input id="note-title" type="text" value="Under the Great Wave" />
+          </label>
+          <label>
+            Margin note
+            <textarea id="margin-note">Hold the lightest foam for the page, and keep ink for the words.</textarea>
+          </label>
+        </article>
+
+        <aside class="panel">
+          <h2>CSS roles</h2>
+          <div class="token-list">
+            <div class="token"><span class="dot" style="background: var(--atelier-bg)"></span><span>--atelier-bg</span><span>#EEEFE6</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-surface)"></span><span>--atelier-surface</span><span>#E4E6DD</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-border)"></span><span>--atelier-border</span><span>#CFD2C9</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-muted)"></span><span>--atelier-muted</span><span>#787D75</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-text)"></span><span>--atelier-text</span><span>#2F372F</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-accent)"></span><span>--atelier-accent</span><span>#B69D72</span></div>
+          </div>
+          <p class="note">
+            Tokens come from <code>design_tokens</code> with format <code>css</code>.
+            <code>--atelier-muted</code> is shown as a swatch here; small captions stay on
+            <code>--atelier-text</code> so they keep a stronger contrast.
+          </p>
+        </aside>
+      </section>
+    </main>
+    <script>
+      const status = document.getElementById("status");
+      const title = document.getElementById("note-title");
+      const note = document.getElementById("margin-note");
+
+      function refresh(action) {
+        status.textContent = action + " · title: " + title.value;
+      }
+
+      document.getElementById("open-notes").addEventListener("click", () => {
+        refresh("Opened the wave notes");
+      });
+      document.getElementById("keep-palette").addEventListener("click", () => {
+        refresh("Kept the original palette");
+      });
+      title.addEventListener("input", () => refresh("Typed a title"));
+      note.addEventListener("input", () => refresh("Typed a margin note"));
+    </script>
+  </body>
+</html>
