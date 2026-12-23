@@ -14,10 +14,8 @@
 
 **简体中文** · [English](README.md)
 
-<!-- 宣传图占位：成图放到 assets/showcase.jpg 后，取消下一行注释。 -->
-<!-- ![Atelier MCP — 给 AI agent 的审美层](assets/showcase.jpg) -->
+![Atelier MCP](assets/showcase.jpg)
 
-> 宣传图占位 · `assets/showcase.jpg`
 
 </div>
 
