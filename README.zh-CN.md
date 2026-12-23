@@ -42,6 +42,8 @@
 | `extract_palette` | 读取本地路径或 URL，返回 HEX / RGB / HSL / 占比，并附一句中文小结 |
 | `palette_variants` | 输入 HEX 色值和情绪词（`restrained`、`sakura`、`deep-sea`、`warm`），给出 3 组变体 |
 | `design_tokens` | 把 HEX 色值写成 `css`、`tailwind` 或 `obsidian` 片段 |
+| `get_design_rules` | 给出 20 条界面设计规则，可按 `color`、`spacing`、`hierarchy`、`consistency` 筛选 |
+| `review_ui` | 用这 20 条规则检查 HTML/CSS 或截图，返回带规则编号和改法的问题清单 |
 
 每个工具都会同时给出结构化数据，以及一段给人看的中文小结。
 

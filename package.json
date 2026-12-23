@@ -13,6 +13,7 @@
   },
   "files": [
     "dist",
+    "rules",
     "README.md",
     "README.zh-CN.md",
     "LICENSE"

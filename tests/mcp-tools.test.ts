@@ -35,11 +35,17 @@ function textOf(result: { content?: Array<{ type: string; text?: string }> }): s
 }
 
 describe("MCP tools", () => {
-  it("lists the three atelier tools", async () => {
+  it("lists the atelier tools", async () => {
     await withClient(async (client) => {
       const listed = await client.listTools();
       const names = listed.tools.map((tool) => tool.name).sort();
-      assert.deepEqual(names, ["design_tokens", "extract_palette", "palette_variants"]);
+      assert.deepEqual(names, [
+        "design_tokens",
+        "extract_palette",
+        "get_design_rules",
+        "palette_variants",
+        "review_ui",
+      ]);
     });
   });
 
@@ -73,6 +79,30 @@ describe("MCP tools", () => {
       const tokenText = textOf(tokens);
       assert.match(tokenText, /--atelier-accent/);
       assert.match(tokenText, /变量已经按角色排好/);
+
+      const rules = await client.callTool({
+        name: "get_design_rules",
+        arguments: { category: "spacing" },
+      });
+      assert.equal(rules.isError, undefined);
+      const rulesText = textOf(rules);
+      assert.match(rulesText, /spacing-01/);
+      assert.match(rulesText, /spacing-04/);
+      assert.doesNotMatch(rulesText, /color-01/);
+
+      const review = await client.callTool({
+        name: "review_ui",
+        arguments: {
+          html: "<html><body><h1>Hi</h1><p>Body</p></body></html>",
+          css: "body{margin:8px;padding:8px;color:#88aaaa;background:#99bbbb;filter:blur(2px)} h1{font-size:18px} .card{padding:10px;margin:8px} .row{gap:8px} .card:nth-child(2){margin-left:14px}",
+        },
+      });
+      assert.equal(review.isError, undefined);
+      const reviewText = textOf(review);
+      assert.match(reviewText, /color-02/);
+      assert.match(reviewText, /spacing-01/);
+      assert.match(reviewText, /spacing-04/);
+      assert.match(reviewText, /consistency-04/);
     });
   });
 
@@ -130,6 +160,8 @@ describe("MCP Inspector", () => {
     assert.match(list, /extract_palette/);
     assert.match(list, /palette_variants/);
     assert.match(list, /design_tokens/);
+    assert.match(list, /get_design_rules/);
+    assert.match(list, /review_ui/);
 
     const extracted = await runInspector([
       "--method",
@@ -166,6 +198,16 @@ describe("MCP Inspector", () => {
       "format=obsidian",
     ]);
     assert.match(tokens, /theme-light/);
+
+    const rules = await runInspector([
+      "--method",
+      "tools/call",
+      "--tool-name",
+      "get_design_rules",
+      "--tool-arg",
+      "category=color",
+    ]);
+    assert.match(rules, /color-02/);
   });
 });
 

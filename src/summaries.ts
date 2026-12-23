@@ -55,3 +55,10 @@ export function summarizeTokens(format: TokenFormat, roles: TokenRole[]): string
 export function summarizeSwatches(colors: Swatch[]): string {
   return colors.map((color) => `${describeColor(color.rgb)} ${color.hex}`).join(" · ");
 }
+
+export function summarizeDesignRules(count: number, category?: string): string {
+  if (category) {
+    return `「${category}」这一类我找出 ${count} 条。硬规则能量，软规则靠判断，但每条都带着原因。`;
+  }
+  return `一共 ${count} 条设计规则。硬规则能量，软规则靠判断；先看规则，再看它为什么在。`;
+}

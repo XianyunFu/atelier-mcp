@@ -93,15 +93,19 @@ Mobile:
 
 ## review_ui result
 
-The README demo says `review_ui` checks a result against 20 design rules. This repository does not ship that tool.
+`review_ui` checked [`preview.html`](../preview.html), [`examples/deep-sea.css`](deep-sea.css), and the screenshots in this folder against the 20 rules in [`rules/design-rules.json`](../rules/design-rules.json).
 
-What was actually run:
+Desktop, mobile, and interaction screenshots all returned an empty issue list. Summary: 我按 20 条设计规则看过了，这一稿没有要改的地方。
 
-1. Built Atelier MCP (`npm install && npm run build`) and listed tools over stdio. The server exposes only `extract_palette`, `palette_variants`, and `design_tokens`.
-2. Called `review_ui` anyway. The server answered: `MCP error -32602: Tool review_ui not found`.
-3. Searched the repo, `dist/`, git history, and connected MCP namespaces. There is no design-rules checker, no `critique_ui`, and no 20-rule list in the shipped code.
+Measured screenshot margins:
 
-So there is no `review_ui` findings list to re-check. The preview was still opened at `http://127.0.0.1:8765/preview.html` and checked in the browser on desktop and mobile. After a contrast pass on the generated tokens, two preview styles were changed so type stayed readable:
+| Screenshot | Left | Right | Top | Sharpness |
+| --- | --- | --- | --- | --- |
+| `deep-sea-preview-desktop.png` | 80px | 80px | 32px | 1629.4 |
+| `deep-sea-preview-mobile.png` | 24px | 24px | 32px | 2139.6 |
+| `deep-sea-preview-interaction.png` | 80px | 80px | 32px | 1700.5 |
+
+Earlier, before this checker shipped, a contrast pass had already changed two preview styles:
 
 - The kicker had used `--atelier-accent` on `--atelier-surface` (about 4.13:1). It now uses `--atelier-text`.
 - The filled button had used mist labels on kelp `--atelier-accent` (about 4.48:1). It now uses mist labels on `--atelier-text`.

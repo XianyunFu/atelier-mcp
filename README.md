@@ -41,6 +41,8 @@ Most agents can write CSS. Fewer can look at a photograph and decide which six c
 | `extract_palette` | Read a local path or URL, return HEX / RGB / HSL / share, plus a short Chinese note |
 | `palette_variants` | Take HEX colors and a mood (`restrained`, `sakura`, `deep-sea`, `warm`) and return 3 variants |
 | `design_tokens` | Turn HEX colors into `css`, `tailwind`, or `obsidian` snippets |
+| `get_design_rules` | Return the 20 UI design rules, optionally filtered by `color`, `spacing`, `hierarchy`, or `consistency` |
+| `review_ui` | Check HTML/CSS and/or a screenshot against those 20 rules and return issues with rule ids and fixes |
 
 Every tool returns structured data **and** a human-readable Chinese summary.
 
