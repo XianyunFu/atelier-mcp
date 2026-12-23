@@ -22,7 +22,7 @@ invent three mood variants, and paste the result out as design tokens.
 
 ---
 
-## Why Atelier?
+## 🎨 Why Atelier?
 
 Most agents can write CSS. Fewer can look at a photograph and decide which six colors actually belong on the page.
 
@@ -34,7 +34,7 @@ Most agents can write CSS. Fewer can look at a photograph and decide which six c
 
 ---
 
-## Tools
+## 🧰 Tools
 
 | Tool | What it does |
 | --- | --- |
@@ -46,7 +46,15 @@ Every tool returns structured data **and** a human-readable Chinese summary.
 
 ---
 
-## Installation
+## 🌸 Demo: Almond Blossom → sakura
+
+One sentence to your agent: "Extract the colours from this painting, shift them to a sakura mood, and write CSS variables."
+
+Atelier extracts the real palette (#5b8a8c sky 31%, #d8dcc0 petal 8%, #273026 bark 5%), palette_variants turns it into a sakura family (#fef4f7 mist, #f2dae1 petal, #c87b94 bloom, #a25371 deep, #9bb196 leaf), design_tokens writes ready-to-paste CSS variables, and review_ui checks the result against 20 design rules — it caught a spacing inconsistency (16px vs 8px) before a human saw it.
+
+---
+
+## 📦 Installation
 
 Requires **Node.js 22** or newer.
 
@@ -79,7 +87,7 @@ node dist/index.js demo ./cover.png
 
 ---
 
-## Configure the MCP server
+## 🔌 Configure the MCP server
 
 Replace `/absolute/path/to/atelier-mcp/dist/index.js` with the path on your machine. After publish, you can swap the command for `npx` and the args for `["-y", "atelier-mcp"]`.
 
@@ -102,6 +110,7 @@ Terminal UI:
 
 ```bash
 grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+
 ```
 
 Or in `~/.grok/config.toml`:
@@ -152,7 +161,7 @@ claude mcp add --transport stdio atelier -- node /absolute/path/to/atelier-mcp/d
 
 ---
 
-## Example conversation
+## 🌸 Example conversation
 
 > **You:** Look at `covers/harbor.jpg` and give me a restrained palette for a notes app.
 >
@@ -162,7 +171,7 @@ claude mcp add --transport stdio atelier -- node /absolute/path/to/atelier-mcp/d
 
 ---
 
-## Local development
+## 🔧 Local development
 
 ```bash
 npm install
@@ -177,6 +186,6 @@ Logs from the stdio server go to stderr. stdout is reserved for the protocol.
 
 ---
 
-## License
+## 📄 License
 
 MIT
