@@ -12,9 +12,9 @@ invent three mood variants, and paste the result out as design tokens.
 ![mcp](https://img.shields.io/badge/MCP-stdio-purple)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-[简体中文](README.zh-CN.md) · **English**
+[简体中文](https://github.com/XianyunFu/atelier-mcp/blob/main/README-zh-CN.md) · **English**
 
-![Atelier MCP](assets/showcase.jpg)
+![Atelier MCP](https://raw.githubusercontent.com/XianyunFu/atelier-mcp/main/assets/showcase.jpg)
 
 </div>
 
@@ -29,7 +29,7 @@ Most agents can write CSS. Fewer can look at a photograph and decide which six c
 - **Real pixels** — `extract_palette` decodes the image in pure JavaScript and clusters color in CIELAB, not by guessing from a filename
 - **Mood, not a random shuffle** — `palette_variants` walks complementary, analogous, and lightness-ladder harmony, then tints the result toward a mood
 - **Paste-ready tokens** — `design_tokens` writes CSS variables, Tailwind colors, or Obsidian theme snippets
-- **A card you can see** — `atelier demo <image>` prints the palette as ANSI truecolor swatches in the terminal
+- **A card you can see** — `xy-atelier demo <image>` prints the palette as ANSI truecolor swatches in the terminal
 - **No native build** — image decoding uses Jimp. No `sharp`, no node-gyp
 
 ---
@@ -97,25 +97,25 @@ Atelier extracts the real palette (#5b8a8c sky 31%, #d8dcc0 petal 8%, #273026 ba
 
 ### The Great Wave → restrained
 
-![Great Wave preview](examples/great-wave-preview-desktop.png)
+![Great Wave preview](https://raw.githubusercontent.com/XianyunFu/atelier-mcp/main/examples/great-wave-preview-desktop.png)
 
-Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7BD, amber #B69D72, olive #70754D, ink #2F372F. Body contrast ≈ 10.6:1. Full case: [examples/great-wave.md](examples/great-wave.md)
+Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7BD, amber #B69D72, olive #70754D, ink #2F372F. Body contrast ≈ 10.6:1. Full case: [examples/great-wave.md](https://github.com/XianyunFu/atelier-mcp/blob/main/examples/great-wave.md)
 
 ### Almond Blossom → original colors
 
-![Almond Blossom preview](examples/almond-blossom-preview-desktop.png)
+![Almond Blossom preview](https://raw.githubusercontent.com/XianyunFu/atelier-mcp/main/examples/almond-blossom-preview-desktop.png)
 
-Van Gogh's Almond Blossom, kept in its original colors: sky #55A4A7, sea #398F98, olive #8D9B78, petal #BDC6AC, leaf #547760, bark #2B402F. The preview cards sit on pale cyan #F5F8F8 over a pale cyan page #EBF1F1; petal stays a small chip accent. Full case: [examples/almond-blossom.md](examples/almond-blossom.md)
+Van Gogh's Almond Blossom, kept in its original colors: sky #55A4A7, sea #398F98, olive #8D9B78, petal #BDC6AC, leaf #547760, bark #2B402F. The preview cards sit on pale cyan #F5F8F8 over a pale cyan page #EBF1F1; petal stays a small chip accent. Full case: [examples/almond-blossom.md](https://github.com/XianyunFu/atelier-mcp/blob/main/examples/almond-blossom.md)
 
 Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
 
 ### Wisteria and church → rules review
 
-![Wisteria review before](examples/wisteria-review-before.png)
+![Wisteria review before](https://raw.githubusercontent.com/XianyunFu/atelier-mcp/main/examples/wisteria-review-before.png)
 
-![Wisteria review after](examples/wisteria-review-after.png)
+![Wisteria review after](https://raw.githubusercontent.com/XianyunFu/atelier-mcp/main/examples/wisteria-review-after.png)
 
-A photo of white wisteria and a church kept its original colors; `review_ui` caught uneven card gaps, weak body contrast, and three fighting main colors, then the page was fixed one rule at a time. Full case: [examples/rules-review.md](examples/rules-review.md)
+A photo of white wisteria and a church kept its original colors; `review_ui` caught uneven card gaps, weak body contrast, and three fighting main colors, then the page was fixed one rule at a time. Full case: [examples/rules-review.md](https://github.com/XianyunFu/atelier-mcp/blob/main/examples/rules-review.md)
 
 ---
 
@@ -123,39 +123,33 @@ A photo of white wisteria and a church kept its original colors; `review_ui` cau
 
 Requires **Node.js 22** or newer.
 
+### With npx (recommended)
+
+Nothing to clone or build. `npx` works from npm version 0.1.0 onward.
+
+```bash
+npx -y xy-atelier
+```
+
+That starts the MCP server on stdio, which is what your agent runs. To try the color card in a terminal without an agent:
+
+```bash
+npx -y xy-atelier demo ./cover.png
+```
+
+### From source (for developers)
+
 ```bash
 git clone https://github.com/XianyunFu/atelier-mcp.git
 cd atelier-mcp
 npm install
 npm run build
-```
-
-Then point your agent at the built entry:
-
-```bash
-node /absolute/path/to/atelier-mcp/dist/index.js
-```
-
-> **`npx` works only after this package is published.** It is not on npm yet. The npm names `atelier-mcp` and `atelier` currently belong to unrelated projects, so running them today would install someone else's code, and the final package name may change. Use the local build above for now.
-
-```bash
-# Available after publishing
-npx -y atelier-mcp
-```
-
-Try the color card without an agent:
-
-```bash
 node dist/index.js demo ./cover.png
-# Available after publishing:
-npx -y atelier-mcp demo ./cover.png
 ```
 
 ---
 
 ## 🔌 Configure the MCP server
-
-Replace `/absolute/path/to/atelier-mcp/dist/index.js` with the path on your machine. After publishing (not yet available), you can swap the command for `npx` and the args for `["-y", "atelier-mcp"]`.
 
 ### Grok Build and Cursor
 
@@ -166,8 +160,8 @@ Grok Build's Agents Window and Cursor read the same file: `.cursor/mcp.json` in 
   "mcpServers": {
     "atelier": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "xy-atelier"]
     }
   }
 }
@@ -176,15 +170,15 @@ Grok Build's Agents Window and Cursor read the same file: `.cursor/mcp.json` in 
 For Grok Build's terminal UI, run:
 
 ```bash
-grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+grok mcp add atelier -- npx -y xy-atelier
 ```
 
 Or add it to `~/.grok/config.toml`:
 
 ```toml
 [mcp_servers.atelier]
-command = "node"
-args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
+command = "npx"
+args = ["-y", "xy-atelier"]
 ```
 
 ### Claude Code
@@ -196,8 +190,8 @@ Project file `.mcp.json`:
   "mcpServers": {
     "atelier": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "xy-atelier"]
     }
   }
 }
@@ -206,7 +200,41 @@ Project file `.mcp.json`:
 Or from the CLI:
 
 ```bash
+claude mcp add --transport stdio atelier -- npx -y xy-atelier
+```
+
+### Alternative: use a local build
+
+If you built from source, use `node` and the path to `dist/index.js` on your machine instead. This JSON works for Grok Build, Cursor, and Claude Code, in the same files as above:
+
+```json
+{
+  "mcpServers": {
+    "atelier": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+From the command line:
+
+```bash
+# Grok Build
+grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+
+# Claude Code
 claude mcp add --transport stdio atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+```
+
+In `~/.grok/config.toml`:
+
+```toml
+[mcp_servers.atelier]
+command = "node"
+args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
 ```
 
 ---

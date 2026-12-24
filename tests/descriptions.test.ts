@@ -58,7 +58,7 @@ describe("registered tool descriptions", () => {
 
   it("lists the same moods in the input schema and both READMEs", async () => {
     for (const key of MOOD_KEYS) assert.ok(moodInput.includes(`${key} (`), `schema: ${key}`);
-    for (const file of ["README.md", "README.zh-CN.md"]) {
+    for (const file of ["README.md", "README-zh-CN.md"]) {
       const text = await readFile(join(root, file), "utf8");
       const rows = [...text.matchAll(/^\| `([a-z-]+)` \| [^|]+ \| [^|]+ \|$/gm)].map((row) => row[1]);
       assert.deepEqual(rows, [...MOOD_KEYS], file);

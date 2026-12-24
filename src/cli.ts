@@ -1,7 +1,7 @@
 import { extractPalette } from "./tools/extract-palette.js";
 import { friendlyMessage } from "./errors.js";
 import { renderSwatchCard } from "./render/swatches.js";
-import { TITLE, VERSION } from "./meta.js";
+import { NAME, TITLE, VERSION } from "./meta.js";
 
 export function printHelp(): void {
   const text = `${TITLE} ${VERSION}
@@ -9,17 +9,17 @@ export function printHelp(): void {
 A taste layer for AI agents.
 
 Usage:
-  atelier                 Start the MCP server on stdio
-  atelier demo <image>    Print an ANSI truecolor palette card
-  atelier --help          Show this help
-  atelier --version       Show version
+  ${NAME}                 Start the MCP server on stdio
+  ${NAME} demo <image>    Print an ANSI truecolor palette card
+  ${NAME} --help          Show this help
+  ${NAME} --version       Show version
 `;
   process.stdout.write(text);
 }
 
 export async function runDemo(imagePath: string | undefined): Promise<number> {
   if (!imagePath) {
-    process.stderr.write("请给出图片路径，例如：atelier demo ./cover.png\n");
+    process.stderr.write(`请给出图片路径，例如：${NAME} demo ./cover.png\n`);
     return 1;
   }
 

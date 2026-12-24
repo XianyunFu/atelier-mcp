@@ -30,7 +30,7 @@
 - **真像素** — `extract_palette` 用纯 JavaScript 解码图片，在 CIELAB 里聚类，不靠文件名猜颜色
 - **情绪，不是乱洗牌** — `palette_variants` 走互补、邻近、明度阶梯，再按情绪轻轻偏色
 - **能直接粘贴的变量** — `design_tokens` 写出 CSS 变量、Tailwind 色板，或 Obsidian 主题片段
-- **一张看得见的色卡** — `atelier demo <图片>` 在终端用 ANSI 真彩色块打印色板
+- **一张看得见的色卡** — `xy-atelier demo <图片>` 在终端用 ANSI 真彩色块打印色板
 - **不用原生编译** — 图片解码用 Jimp，不依赖 `sharp`，也不走 node-gyp
 
 ---
@@ -120,43 +120,37 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 
 ---
 
-## 📦  安装
+## 📦 安装
 
 需要 **Node.js 22** 或更新版本。
+
+### 用 npx（推荐）
+
+不用克隆，也不用构建。npx 方式从 npm 0.1.0 版起可用。
+
+```bash
+npx -y xy-atelier
+```
+
+这条命令会在 stdio 上启动 MCP 服务，agent 运行的就是它。不经过 agent，也可以先在终端看色卡：
+
+```bash
+npx -y xy-atelier demo ./cover.png
+```
+
+### 从源码构建（开发者）
 
 ```bash
 git clone https://github.com/XianyunFu/atelier-mcp.git
 cd atelier-mcp
 npm install
 npm run build
-```
-
-然后让 agent 指向构建后的入口：
-
-```bash
-node /absolute/path/to/atelier-mcp/dist/index.js
-```
-
-> **`npx` 命令要等这个包发布后才可用。** 它现在还没有发布到 npm。npm 上的 `atelier-mcp` 和 `atelier` 这两个名字目前属于别人的项目，现在运行会装到别人的代码，正式发布时包名也可能调整。请先用上面的本地构建。
-
-```bash
-# 发布后可用
-npx -y atelier-mcp
-```
-
-不经过 agent，也可以先在终端看色卡：
-
-```bash
 node dist/index.js demo ./cover.png
-# 发布后可用：
-npx -y atelier-mcp demo ./cover.png
 ```
 
 ---
 
 ## 🔌 配置 MCP
-
-把 `/absolute/path/to/atelier-mcp/dist/index.js` 换成你机器上的路径。发布后（目前还不可用），可以把 command 换成 `npx`，args 换成 `["-y", "atelier-mcp"]`。
 
 ### Grok Build 与 Cursor
 
@@ -167,8 +161,8 @@ Grok Build 的 Agents 窗口和 Cursor 读的是同一个文件：项目里的 `
   "mcpServers": {
     "atelier": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "xy-atelier"]
     }
   }
 }
@@ -177,15 +171,15 @@ Grok Build 的 Agents 窗口和 Cursor 读的是同一个文件：项目里的 `
 Grok Build 的终端界面，运行：
 
 ```bash
-grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+grok mcp add atelier -- npx -y xy-atelier
 ```
 
 或写进 `~/.grok/config.toml`：
 
 ```toml
 [mcp_servers.atelier]
-command = "node"
-args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
+command = "npx"
+args = ["-y", "xy-atelier"]
 ```
 
 ### Claude Code
@@ -197,8 +191,8 @@ args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
   "mcpServers": {
     "atelier": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "xy-atelier"]
     }
   }
 }
@@ -207,7 +201,41 @@ args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
 或用命令行：
 
 ```bash
+claude mcp add --transport stdio atelier -- npx -y xy-atelier
+```
+
+### 备选：使用本地构建
+
+如果你是从源码构建的，就改用 `node`，再加上你机器上 `dist/index.js` 的路径。下面这段 JSON 对 Grok Build、Cursor 和 Claude Code 都适用，写进上面说的同一个文件：
+
+```json
+{
+  "mcpServers": {
+    "atelier": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+用命令行：
+
+```bash
+# Grok Build
+grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+
+# Claude Code
 claude mcp add --transport stdio atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+```
+
+写进 `~/.grok/config.toml`：
+
+```toml
+[mcp_servers.atelier]
+command = "node"
+args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
 ```
 
 ---

@@ -1,25 +1,31 @@
 {
-  "name": "atelier-mcp",
+  "name": "xy-atelier",
   "version": "0.1.0",
   "description": "A taste layer for AI agents — extract palettes, invent variants, and emit design tokens.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XianyunFu/atelier-mcp.git"
+  },
+  "homepage": "https://github.com/XianyunFu/atelier-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/XianyunFu/atelier-mcp/issues"
+  },
   "engines": {
     "node": ">=22"
   },
   "bin": {
-    "atelier": "./dist/index.js",
-    "atelier-mcp": "./dist/index.js"
+    "xy-atelier": "dist/index.js"
   },
   "files": [
     "dist",
     "rules",
     "README.md",
-    "README.zh-CN.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
     "dev": "tsx src/index.ts",
     "demo": "tsx src/index.ts demo",
     "test": "npm run build && tsx --test tests/*.test.ts",
@@ -29,9 +35,18 @@
   },
   "keywords": [
     "mcp",
-    "palette",
-    "design-tokens",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
     "color",
+    "palette",
+    "color-palette",
+    "design-tokens",
+    "css-variables",
+    "tailwindcss",
+    "obsidian",
+    "design-review",
+    "ui",
     "atelier"
   ],
   "dependencies": {

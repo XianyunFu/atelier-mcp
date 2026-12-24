@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { printHelp, runDemo } from "./cli.js";
-import { VERSION } from "./meta.js";
+import { NAME, VERSION } from "./meta.js";
 import { createServer } from "./server.js";
 
 async function startServer(): Promise<void> {
   const server = createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("atelier-mcp running on stdio");
+  console.error(`${NAME} running on stdio`);
 }
 
 async function main(): Promise<void> {
@@ -29,7 +29,7 @@ async function main(): Promise<void> {
     return;
   }
   if (command && !command.startsWith("-")) {
-    process.stderr.write(`我不认识这个命令：${command}。试试 atelier --help。\n`);
+    process.stderr.write(`我不认识这个命令：${command}。试试 ${NAME} --help。\n`);
     process.exitCode = 1;
     return;
   }
