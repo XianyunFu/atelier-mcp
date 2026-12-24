@@ -1,7 +1,13 @@
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { Jimp } from "jimp";
+
+export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+export const serverPath = join(root, "dist/index.js");
 
 export const FIXTURE_COLORS = [
   { hex: "#C45C4A", r: 196, g: 92, b: 74, share: 0.5 },
@@ -48,4 +54,26 @@ export function hexDistance(a: string, b: string): number {
   const [ar, ag, ab] = parse(a);
   const [br, bg, bb] = parse(b);
   return Math.hypot(ar - br, ag - bg, ab - bb);
+}
+
+export async function withClient<T>(fn: (client: Client) => Promise<T>): Promise<T> {
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    args: [serverPath],
+    stderr: "pipe",
+  });
+  const client = new Client({ name: "atelier-test", version: "0.0.1" });
+  await client.connect(transport);
+  try {
+    return await fn(client);
+  } finally {
+    await client.close();
+  }
+}
+
+export function textOf(result: { content?: Array<{ type: string; text?: string }> }): string {
+  return (result.content ?? [])
+    .filter((item) => item.type === "text")
+    .map((item) => item.text ?? "")
+    .join("\n");
 }

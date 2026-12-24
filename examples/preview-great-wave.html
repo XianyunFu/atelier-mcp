@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Atelier · Almond Blossom → original colors</title>
-    <link rel="stylesheet" href="examples/almond-blossom.css" />
+    <title>Atelier · The Great Wave → restrained</title>
+    <link rel="stylesheet" href="great-wave.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -105,7 +105,7 @@
 
       .swatch-row {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 16px;
       }
 
@@ -201,7 +201,7 @@
         min-height: 32px;
         padding: 8px 16px;
         border-radius: 8px;
-        background: var(--atelier-cream);
+        background: var(--atelier-bg);
         border: 1px solid var(--atelier-border);
         font-family: ui-sans-serif, system-ui, sans-serif;
         font-size: 14px;
@@ -282,60 +282,54 @@
   <body>
     <main class="page">
       <header class="hero">
-        <img src="examples/almond-blossom.jpg" alt="Van Gogh's Almond Blossom used as the Atelier source" />
+        <img src="great-wave.jpg" alt="Hokusai's Great Wave used as the Atelier source" />
         <div class="hero-copy">
-          <p class="kicker">Atelier case · original colors</p>
-          <h1>Almond Blossom, kept in its own colors</h1>
+          <p class="kicker">Atelier case · restrained</p>
+          <h1>The Great Wave, quieted into a restrained ladder</h1>
           <p class="lede">
-            The palette below is not guessed from the filename. Atelier clustered the painting in CIELAB
-            and wrote CSS variables from those original HEX values. No mood shift was applied.
+            The palette below is not guessed from the filename. Atelier clustered the painting in CIELAB,
+            shifted those HEX values with <code>palette_variants</code> and mood <code>restrained</code>,
+            then wrote the CSS variables on this page.
           </p>
         </div>
       </header>
 
       <section>
-        <h2>Original swatches</h2>
+        <h2>Restrained swatches</h2>
         <div class="swatch-row">
           <article class="swatch">
             <div class="swatch-chip" style="background: var(--atelier-swatch-1)"></div>
             <div class="swatch-meta">
-              <strong>Sky</strong>
-              <span>--atelier-swatch-1 · #55A4A7 · 42.4%</span>
+              <strong>Foam</strong>
+              <span>--atelier-swatch-1 · #EEEFE6</span>
             </div>
           </article>
           <article class="swatch">
             <div class="swatch-chip" style="background: var(--atelier-swatch-2)"></div>
             <div class="swatch-meta">
-              <strong>Sea</strong>
-              <span>--atelier-swatch-2 · #398F98 · 27.6%</span>
+              <strong>Mist</strong>
+              <span>--atelier-swatch-2 · #BDC7BD</span>
             </div>
           </article>
           <article class="swatch">
             <div class="swatch-chip" style="background: var(--atelier-swatch-3)"></div>
             <div class="swatch-meta">
-              <strong>Olive</strong>
-              <span>--atelier-swatch-3 · #8D9B78 · 9.8%</span>
+              <strong>Amber</strong>
+              <span>--atelier-swatch-3 · #B69D72</span>
             </div>
           </article>
           <article class="swatch">
             <div class="swatch-chip" style="background: var(--atelier-swatch-4)"></div>
             <div class="swatch-meta">
-              <strong>Petal</strong>
-              <span>--atelier-swatch-4 · #BDC6AC · 9.6%</span>
+              <strong>Olive</strong>
+              <span>--atelier-swatch-4 · #70754D</span>
             </div>
           </article>
           <article class="swatch">
             <div class="swatch-chip" style="background: var(--atelier-swatch-5)"></div>
             <div class="swatch-meta">
-              <strong>Leaf</strong>
-              <span>--atelier-swatch-5 · #547760 · 7.3%</span>
-            </div>
-          </article>
-          <article class="swatch">
-            <div class="swatch-chip" style="background: var(--atelier-swatch-6)"></div>
-            <div class="swatch-meta">
-              <strong>Bark</strong>
-              <span>--atelier-swatch-6 · #2B402F · 3.3%</span>
+              <strong>Ink</strong>
+              <span>--atelier-swatch-5 · #2F372F</span>
             </div>
           </article>
         </div>
@@ -346,41 +340,39 @@
           <h2>Sample components</h2>
           <p>
             Cards, type, and controls all read the same CSS variables. Body copy sits on
-            bark <code>--atelier-text</code> over pale cyan <code>--atelier-surface</code>.
-            The filled button uses bark <code>--atelier-text</code> with pale cyan labels,
-            petal stays on the small chips, and sea <code>--atelier-accent</code>
-            stays on focus rings and the sea swatch.
+            <code>--atelier-text</code> over <code>--atelier-bg</code>. The filled button uses
+            ink <code>--atelier-text</code> with foam labels, and amber <code>--atelier-accent</code>
+            stays on chips, focus rings, and the amber swatch.
           </p>
           <div class="toolbar">
-            <span class="chip">Almond study</span>
-            <span class="chip">Use · original colors</span>
-            <span class="chip">Mood · unchanged</span>
+            <span class="chip">Wave study</span>
+            <span class="chip">Mood · restrained</span>
+            <span class="chip">Variant · lightness-ladder</span>
           </div>
           <div class="toolbar">
-            <button type="button" id="open-notes">Open the blossom notes</button>
+            <button type="button" id="open-notes">Open the wave notes</button>
             <button type="button" class="secondary" id="keep-palette">Keep the original palette</button>
           </div>
           <p class="status" id="status">Waiting for a click or a typed note.</p>
           <label>
             Note title
-            <input id="note-title" type="text" value="Under the Almond Blossom" />
+            <input id="note-title" type="text" value="Under the Great Wave" />
           </label>
           <label>
             Margin note
-            <textarea id="margin-note">Hold pale cyan for the cards, keep petal for a small chip, and keep bark for the words.</textarea>
+            <textarea id="margin-note">Hold the lightest foam for the page, and keep ink for the words.</textarea>
           </label>
         </article>
 
         <aside class="panel">
           <h2>CSS roles</h2>
           <div class="token-list">
-            <div class="token"><span class="dot" style="background: var(--atelier-bg)"></span><span>--atelier-bg</span><span>#EBF1F1</span></div>
-            <div class="token"><span class="dot" style="background: var(--atelier-surface)"></span><span>--atelier-surface</span><span>#F5F8F8</span></div>
-            <div class="token"><span class="dot" style="background: var(--atelier-border)"></span><span>--atelier-border</span><span>#D5DBD8</span></div>
-            <div class="token"><span class="dot" style="background: var(--atelier-muted)"></span><span>--atelier-muted</span><span>#748379</span></div>
-            <div class="token"><span class="dot" style="background: var(--atelier-text)"></span><span>--atelier-text</span><span>#2B402F</span></div>
-            <div class="token"><span class="dot" style="background: var(--atelier-accent)"></span><span>--atelier-accent</span><span>#398F98</span></div>
-            <div class="token"><span class="dot" style="background: var(--atelier-cream)"></span><span>--atelier-cream</span><span>#BDC6AC</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-bg)"></span><span>--atelier-bg</span><span>#EEEFE6</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-surface)"></span><span>--atelier-surface</span><span>#E4E6DD</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-border)"></span><span>--atelier-border</span><span>#CFD2C9</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-muted)"></span><span>--atelier-muted</span><span>#787D75</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-text)"></span><span>--atelier-text</span><span>#2F372F</span></div>
+            <div class="token"><span class="dot" style="background: var(--atelier-accent)"></span><span>--atelier-accent</span><span>#B69D72</span></div>
           </div>
           <p class="note">
             Tokens come from <code>design_tokens</code> with format <code>css</code>.
@@ -400,7 +392,7 @@
       }
 
       document.getElementById("open-notes").addEventListener("click", () => {
-        refresh("Opened the blossom notes");
+        refresh("Opened the wave notes");
       });
       document.getElementById("keep-palette").addEventListener("click", () => {
         refresh("Kept the original palette");

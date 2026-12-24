@@ -3,6 +3,7 @@ import { z } from "zod";
 import { parseHex } from "../color/convert.js";
 import { renderTokens, type TokenFormat } from "../color/tokens.js";
 import { summarizeTokens } from "../summaries.js";
+import { DESIGN_TOKENS_DESCRIPTION } from "./descriptions.js";
 import { errorResult, okResult } from "./result.js";
 
 export const designTokensInput = {
@@ -31,8 +32,7 @@ export function registerDesignTokens(server: McpServer): void {
     "design_tokens",
     {
       title: "Design tokens",
-      description:
-        "Turn HEX colors into paste-ready design tokens for CSS, Tailwind, or Obsidian.",
+      description: DESIGN_TOKENS_DESCRIPTION,
       inputSchema: designTokensInput,
     },
     async ({ colors, format }) => {

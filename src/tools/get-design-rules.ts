@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AtelierError } from "../errors.js";
 import { isRuleCategory, loadDesignRules, RULE_CATEGORIES } from "../rules/load.js";
 import { summarizeDesignRules } from "../summaries.js";
+import { GET_DESIGN_RULES_DESCRIPTION } from "./descriptions.js";
 import { errorResult, okResult } from "./result.js";
 
 export const getDesignRulesInput = {
@@ -39,8 +40,7 @@ export function registerGetDesignRules(server: McpServer): void {
     "get_design_rules",
     {
       title: "Get design rules",
-      description:
-        "Return Atelier UI design rules. Optional category filter: color, spacing, hierarchy, or consistency.",
+      description: GET_DESIGN_RULES_DESCRIPTION,
       inputSchema: getDesignRulesInput,
     },
     async ({ category }) => {

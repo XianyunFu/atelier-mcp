@@ -1,6 +1,7 @@
 import { describeColor, temperatureOf } from "./color/names.js";
 import type { PaletteColor, Swatch } from "./color/types.js";
 import type { PaletteVariant } from "./color/harmony.js";
+import { listMoods, MOODS, type NamedMood } from "./color/moods.js";
 import type { TokenFormat, TokenRole } from "./color/tokens.js";
 
 export function summarizePalette(colors: PaletteColor[]): string {
@@ -38,6 +39,14 @@ export function summarizePalette(colors: PaletteColor[]): string {
 export function summarizeVariants(moodLabel: string, variants: PaletteVariant[]): string {
   const titles = variants.map((variant) => variant.title).join("、");
   return `我按「${moodLabel}」这个情绪，从互补、邻近和明度三条路各走了一遍，得到${titles}。先看每组下面那句场景说明，挑最贴近你要做的界面的一组就好。`;
+}
+
+export function summarizeCustomMood(mood: string, matches: NamedMood[]): string {
+  const opening =
+    matches.length > 1
+      ? `「${mood}」里同时有${matches.map((key) => `「${MOODS[key].label}」`).join("和")}几个方向，我没有替你选，先给了一组自定变体，色值可以直接用。`
+      : `「${mood}」还不在我的情绪表里，我先按它做了一组自定变体，色值可以直接用。`;
+  return `${opening}想要更准的气氛，可以从这些情绪里挑一个再试：${listMoods()}。`;
 }
 
 export function summarizeTokens(format: TokenFormat, roles: TokenRole[]): string {

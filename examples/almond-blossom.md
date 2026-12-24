@@ -30,7 +30,7 @@ These six HEX values were passed straight to `design_tokens`. The mood was left 
 
 ## CSS variables
 
-`design_tokens` with format `css` first wrote petal `#BDC6AC` as `--atelier-bg` and a slightly darker olive `#B6BFA6` as `--atelier-surface`. Those large fills read yellow-olive on the preview, so the page and cards now use pale cyan mixed from sky `#55A4A7` toward white. Petal cream stays as a small chip accent. Olive `#8D9B78` stays on its swatch. Saved in [`examples/almond-blossom.css`](almond-blossom.css). Preview: [`preview-almond-blossom.html`](../preview-almond-blossom.html). The existing deep-sea preview stays at [`preview.html`](../preview.html). The Great Wave preview stays at [`preview-great-wave.html`](../preview-great-wave.html).
+`design_tokens` with format `css` first wrote petal `#BDC6AC` as `--atelier-bg` and a slightly darker olive `#B6BFA6` as `--atelier-surface`. Those large fills read yellow-olive on the preview, so the page and cards now use pale cyan mixed from sky `#55A4A7` toward white. Petal cream stays as a small chip accent. Olive `#8D9B78` stays on its swatch. Saved in [`examples/almond-blossom.css`](almond-blossom.css). Preview: [`examples/preview-almond-blossom.html`](preview-almond-blossom.html). The existing deep-sea preview stays at [`preview.html`](../preview.html). The Great Wave preview stays at [`examples/preview-great-wave.html`](preview-great-wave.html).
 
 ```css
 :root {
@@ -79,7 +79,7 @@ Mobile:
 
 ## review_ui result
 
-`review_ui` checked [`preview-almond-blossom.html`](../preview-almond-blossom.html), [`examples/almond-blossom.css`](almond-blossom.css), and the screenshots in this folder against the 20 rules from `get_design_rules` ([`rules/design-rules.json`](../rules/design-rules.json)).
+`review_ui` checked [`examples/preview-almond-blossom.html`](preview-almond-blossom.html), [`examples/almond-blossom.css`](almond-blossom.css), and the screenshots in this folder against the 20 rules from `get_design_rules` ([`rules/design-rules.json`](../rules/design-rules.json)).
 
 Desktop, mobile, and interaction screenshots all returned an empty issue list. Summary: 我按 20 条设计规则看过了，这一稿没有要改的地方。
 

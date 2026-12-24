@@ -2,37 +2,9 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { describe, it } from "node:test";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { writeBandFixture } from "./helpers.ts";
-
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const serverPath = join(root, "dist/index.js");
-
-async function withClient<T>(fn: (client: Client) => Promise<T>): Promise<T> {
-  const transport = new StdioClientTransport({
-    command: process.execPath,
-    args: [serverPath],
-    stderr: "pipe",
-  });
-  const client = new Client({ name: "atelier-test", version: "0.0.1" });
-  await client.connect(transport);
-  try {
-    return await fn(client);
-  } finally {
-    await client.close();
-  }
-}
-
-function textOf(result: { content?: Array<{ type: string; text?: string }> }): string {
-  return (result.content ?? [])
-    .filter((item) => item.type === "text")
-    .map((item) => item.text ?? "")
-    .join("\n");
-}
+import { root, serverPath, textOf, withClient, writeBandFixture } from "./helpers.ts";
 
 describe("MCP tools", () => {
   it("lists the atelier tools", async () => {

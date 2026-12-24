@@ -27,7 +27,7 @@ Atelier summary: 这张图的主色是深橄榄（#314618），约占画面的 2
 | 10.1% | `#7DA4EA` | 125, 164, 234 | 219°, 72.2%, 70.4% |
 | 3.9% | `#DACFBE` | 218, 207, 190 | 36°, 27.5%, 80.0% |
 
-These HEX values were written into [`examples/wisteria-church.css`](wisteria-church.css) and [`examples/wisteria-review-before.css`](wisteria-review-before.css). Preview pages: [`preview-wisteria-before.html`](../preview-wisteria-before.html) and [`preview-wisteria.html`](../preview-wisteria.html).
+These HEX values were written into [`examples/wisteria-church.css`](wisteria-church.css) and [`examples/wisteria-review-before.css`](wisteria-review-before.css). Preview pages: [`examples/preview-wisteria-before.html`](preview-wisteria-before.html) and [`examples/preview-wisteria.html`](preview-wisteria.html).
 
 ## Planted violations
 
@@ -45,7 +45,7 @@ The first draft used the extracted colors and left exactly these three problems:
 
 ## review_ui on the broken page
 
-`review_ui` checked [`preview-wisteria-before.html`](../preview-wisteria-before.html), [`examples/wisteria-review-before.css`](wisteria-review-before.css), and [`examples/wisteria-review-before.png`](wisteria-review-before.png).
+`review_ui` checked [`examples/preview-wisteria-before.html`](preview-wisteria-before.html), [`examples/wisteria-review-before.css`](wisteria-review-before.css), and [`examples/wisteria-review-before.png`](wisteria-review-before.png).
 
 Summary: 我按 20 条设计规则看过了，找到 3 处要改。先处理硬规则，再看软规则。
 
@@ -67,7 +67,7 @@ Hard rules first, then the remaining soft rule, following the `review_ui` sugges
 2. **`color-02`** — body text moved from olive `#5E7335` to bark `#182614` on church `#DACFBE` (about 10.29:1). Re-run: only `color-01` remained.
 3. **`color-01`** — the sky card fill moved from sky `#7DA4EA` to mist `#8F9A97`. Leaf `#314618` and church `#DACFBE` stayed as the two main colors. Sky still appears in the photo and in the swatch row.
 
-After those three fixes, `review_ui` on [`preview-wisteria.html`](../preview-wisteria.html), [`examples/wisteria-church.css`](wisteria-church.css), and the after screenshot returned an empty issue list. Summary: 我按 20 条设计规则看过了，这一稿没有要改的地方。
+After those three fixes, `review_ui` on [`examples/preview-wisteria.html`](preview-wisteria.html), [`examples/wisteria-church.css`](wisteria-church.css), and the after screenshot returned an empty issue list. Summary: 我按 20 条设计规则看过了，这一稿没有要改的地方。
 
 ## After screenshot
 

@@ -4,6 +4,7 @@ import { extractPaletteFromBitmap } from "../color/palette.js";
 import { AtelierError } from "../errors.js";
 import { loadImage } from "../image/load.js";
 import { summarizePalette } from "../summaries.js";
+import { EXTRACT_PALETTE_DESCRIPTION } from "./descriptions.js";
 import { errorResult, okResult } from "./result.js";
 
 export const extractPaletteInput = {
@@ -48,8 +49,7 @@ export function registerExtractPalette(server: McpServer): void {
     "extract_palette",
     {
       title: "Extract palette",
-      description:
-        "Analyze an image's pixels and extract a dominant color palette with HEX, RGB, HSL, and share.",
+      description: EXTRACT_PALETTE_DESCRIPTION,
       inputSchema: extractPaletteInput,
     },
     async ({ image, count }) => {

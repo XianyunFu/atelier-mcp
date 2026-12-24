@@ -38,13 +38,40 @@ Most agents can write CSS. Fewer can look at a photograph and decide which six c
 
 | Tool | What it does |
 | --- | --- |
-| `extract_palette` | Read a local path or URL, return HEX / RGB / HSL / share, plus a short Chinese note |
-| `palette_variants` | Take HEX colors and a mood (`restrained`, `sakura`, `deep-sea`, `warm`) and return 3 variants |
+| `extract_palette` | Read a local image path or URL and return HEX / RGB / HSL / share, plus a short Chinese note |
+| `palette_variants` | Take HEX colors and one of [20 moods](#moods), in Chinese or English, and return 3 variants |
 | `design_tokens` | Turn HEX colors into `css`, `tailwind`, or `obsidian` snippets |
 | `get_design_rules` | Return the 20 UI design rules, optionally filtered by `color`, `spacing`, `hierarchy`, or `consistency` |
 | `review_ui` | Check HTML/CSS and/or a screenshot against those 20 rules and return issues with rule ids and fixes |
 
 Every tool returns structured data **and** a human-readable Chinese summary.
+
+### Moods
+
+| Mood | Say | Looks like |
+| --- | --- | --- |
+| `restrained` | 克制、高级感、极简 | Low saturation, keeps the source hue |
+| `sakura` | 粉粉的、日系、少女 | Petal pinks |
+| `deep-sea` | 深海、夜晚、神秘 | Night blues, dark and quiet |
+| `warm` | 温暖、治愈、秋天、咖啡 | Clay, amber, coffee |
+| `fresh` | 清新、春天、嫩绿 | New-leaf greens |
+| `vintage` | 复古、胶片、怀旧 | Old paper, mustard, rust, faded teal |
+| `forest` | 森林、自然、苔藓 | Moss to dark pine |
+| `sunset` | 日落、黄昏、晚霞 | Apricot, coral, plum, night blue |
+| `ocean` | 海洋、海边、夏天 | Clear turquoise water |
+| `lavender` | 薰衣草、紫色、梦幻 | Soft purples |
+| `mono` | 黑白、灰、单色 | True neutral grays, no tint |
+| `vivid` | 鲜艳、醒目、活力 | High saturation, keeps the source hue |
+| `tech` | 科技感、未来、数码 | Electric blue on deep space |
+| `neon` | 霓虹、赛博朋克、电音 | Cyan and magenta on near-black |
+| `morandi` | 莫兰迪、高级灰、雾霾 | Dusty pink, sage, haze blue |
+| `macaron` | 马卡龙、可爱、甜美 | Candy pastels in several hues |
+| `cream` | 奶油、米色、燕麦 | Oat, ivory, very light |
+| `luxury` | 奢华、黑金、轻奢 | Black and gold |
+| `ice` | 冰雪、冬天、冰川 | Snow and pale blue |
+| `festive` | 喜庆、过年、春节 | Red and gold |
+
+English synonyms work too, such as cozy, retro, or cyberpunk. A word outside the list still returns a usable custom palette, along with the full list of moods.
 
 ---
 
@@ -109,59 +136,30 @@ Then point your agent at the built entry:
 node /absolute/path/to/atelier-mcp/dist/index.js
 ```
 
-Once the package is published:
+> **`npx` works only after this package is published.** It is not on npm yet. The npm names `atelier-mcp` and `atelier` currently belong to unrelated projects, so running them today would install someone else's code, and the final package name may change. Use the local build above for now.
 
 ```bash
+# Available after publishing
 npx -y atelier-mcp
 ```
 
 Try the color card without an agent:
 
 ```bash
-npx atelier demo ./cover.png
-# or, from a local build:
 node dist/index.js demo ./cover.png
+# Available after publishing:
+npx -y atelier-mcp demo ./cover.png
 ```
 
 ---
 
 ## 🔌 Configure the MCP server
 
-Replace `/absolute/path/to/atelier-mcp/dist/index.js` with the path on your machine. After publish, you can swap the command for `npx` and the args for `["-y", "atelier-mcp"]`.
+Replace `/absolute/path/to/atelier-mcp/dist/index.js` with the path on your machine. After publishing (not yet available), you can swap the command for `npx` and the args for `["-y", "atelier-mcp"]`.
 
-### Grok Build
+### Grok Build and Cursor
 
-Agents Window — project file `.cursor/mcp.json`, or global `~/.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "atelier": {
-      "command": "node",
-      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
-    }
-  }
-}
-```
-
-Terminal UI:
-
-```bash
-grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
-
-```
-
-Or in `~/.grok/config.toml`:
-
-```toml
-[mcp_servers.atelier]
-command = "node"
-args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
-```
-
-### Cursor
-
-Same JSON as Grok Build Agents Window. Save it to `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` for every project, then reload.
+Grok Build's Agents Window and Cursor read the same file: `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` for every project. Save this, then reload:
 
 ```json
 {
@@ -173,6 +171,20 @@ Same JSON as Grok Build Agents Window. Save it to `.cursor/mcp.json` in the proj
     }
   }
 }
+```
+
+For Grok Build's terminal UI, run:
+
+```bash
+grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+```
+
+Or add it to `~/.grok/config.toml`:
+
+```toml
+[mcp_servers.atelier]
+command = "node"
+args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
 ```
 
 ### Claude Code
@@ -218,7 +230,7 @@ npm test
 npm run inspect
 ```
 
-`npm test` builds the server, checks palette accuracy against a known color-band image, and calls all three tools through the MCP client and MCP Inspector CLI.
+`npm test` builds the server, checks palette accuracy against a known color-band image, calls all five tools through a real MCP server, and tries every mood once.
 
 Logs from the stdio server go to stderr. stdout is reserved for the protocol.
 

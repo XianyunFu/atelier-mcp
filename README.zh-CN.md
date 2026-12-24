@@ -39,13 +39,40 @@
 
 | 工具 | 做什么 |
 | --- | --- |
-| `extract_palette` | 读取本地路径或 URL，返回 HEX / RGB / HSL / 占比，并附一句中文小结 |
-| `palette_variants` | 输入 HEX 色值和情绪词（`restrained`、`sakura`、`deep-sea`、`warm`），给出 3 组变体 |
+| `extract_palette` | 读取本地图片路径或 URL，返回 HEX / RGB / HSL / 占比，并附一句中文小结 |
+| `palette_variants` | 输入 HEX 色值和一个情绪词（[20 种情绪](#情绪)，中英文都行），给出 3 组变体 |
 | `design_tokens` | 把 HEX 色值写成 `css`、`tailwind` 或 `obsidian` 片段 |
 | `get_design_rules` | 给出 20 条界面设计规则，可按 `color`、`spacing`、`hierarchy`、`consistency` 筛选 |
 | `review_ui` | 用这 20 条规则检查 HTML/CSS 或截图，返回带规则编号和改法的问题清单 |
 
 每个工具都会同时给出结构化数据，以及一段给人看的中文小结。
+
+### 情绪
+
+| 情绪 | 可以这样说 | 样子 |
+| --- | --- | --- |
+| `restrained` | 克制、高级感、极简 | 低饱和，保留原来的色相 |
+| `sakura` | 粉粉的、日系、少女 | 花瓣一样的粉 |
+| `deep-sea` | 深海、夜晚、神秘 | 安静的深蓝 |
+| `warm` | 温暖、治愈、秋天、咖啡 | 陶土、琥珀、咖啡色 |
+| `fresh` | 清新、春天、嫩绿 | 新叶的绿 |
+| `vintage` | 复古、胶片、怀旧 | 旧纸、芥末、锈红、旧青 |
+| `forest` | 森林、自然、苔藓 | 从苔藓到深松林 |
+| `sunset` | 日落、黄昏、晚霞 | 杏橙、珊瑚、莓紫、夜蓝 |
+| `ocean` | 海洋、海边、夏天 | 清透的青绿海水 |
+| `lavender` | 薰衣草、紫色、梦幻 | 柔和的紫 |
+| `mono` | 黑白、灰、单色 | 纯正中性灰，不带偏色 |
+| `vivid` | 鲜艳、醒目、活力 | 高饱和，保留原来的色相 |
+| `tech` | 科技感、未来、数码 | 电光蓝配深空蓝 |
+| `neon` | 霓虹、赛博朋克、电音 | 青与洋红落在近黑上 |
+| `morandi` | 莫兰迪、高级灰、雾霾 | 灰粉、灰绿、雾蓝 |
+| `macaron` | 马卡龙、可爱、甜美 | 多种糖果浅色 |
+| `cream` | 奶油、米色、燕麦 | 燕麦与象牙白，整体很浅 |
+| `luxury` | 奢华、黑金、轻奢 | 黑底鎏金 |
+| `ice` | 冰雪、冬天、冰川 | 雪白与浅冰蓝 |
+| `festive` | 喜庆、过年、春节 | 正红配金 |
+
+英文近义词也认，比如 cozy、retro、cyberpunk。说了表里没有的词，也会得到一组能直接用的自定色板，并附上全部可用情绪。
 
 ---
 
@@ -110,58 +137,30 @@ npm run build
 node /absolute/path/to/atelier-mcp/dist/index.js
 ```
 
-包装发布之后：
+> **`npx` 命令要等这个包发布后才可用。** 它现在还没有发布到 npm。npm 上的 `atelier-mcp` 和 `atelier` 这两个名字目前属于别人的项目，现在运行会装到别人的代码，正式发布时包名也可能调整。请先用上面的本地构建。
 
 ```bash
+# 发布后可用
 npx -y atelier-mcp
 ```
 
 不经过 agent，也可以先在终端看色卡：
 
 ```bash
-npx atelier demo ./cover.png
-# 或者用本地构建：
 node dist/index.js demo ./cover.png
+# 发布后可用：
+npx -y atelier-mcp demo ./cover.png
 ```
 
 ---
 
 ## 🔌 配置 MCP
 
-把 `/absolute/path/to/atelier-mcp/dist/index.js` 换成你机器上的路径。发布之后，可以把 command 换成 `npx`，args 换成 `["-y", "atelier-mcp"]`。
+把 `/absolute/path/to/atelier-mcp/dist/index.js` 换成你机器上的路径。发布后（目前还不可用），可以把 command 换成 `npx`，args 换成 `["-y", "atelier-mcp"]`。
 
-### Grok Build
+### Grok Build 与 Cursor
 
-Agents 窗口 — 项目文件 `.cursor/mcp.json`，或全局 `~/.cursor/mcp.json`：
-
-```json
-{
-  "mcpServers": {
-    "atelier": {
-      "command": "node",
-      "args": ["/absolute/path/to/atelier-mcp/dist/index.js"]
-    }
-  }
-}
-```
-
-终端界面：
-
-```bash
-grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
-```
-
-或写进 `~/.grok/config.toml`：
-
-```toml
-[mcp_servers.atelier]
-command = "node"
-args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
-```
-
-### Cursor
-
-JSON 与 Grok Build Agents 窗口相同。保存到项目里的 `.cursor/mcp.json`，或全局的 `~/.cursor/mcp.json`，然后重新加载。
+Grok Build 的 Agents 窗口和 Cursor 读的是同一个文件：项目里的 `.cursor/mcp.json`，或对所有项目生效的 `~/.cursor/mcp.json`。写入下面这段，然后重新加载：
 
 ```json
 {
@@ -173,6 +172,20 @@ JSON 与 Grok Build Agents 窗口相同。保存到项目里的 `.cursor/mcp.jso
     }
   }
 }
+```
+
+Grok Build 的终端界面，运行：
+
+```bash
+grok mcp add atelier -- node /absolute/path/to/atelier-mcp/dist/index.js
+```
+
+或写进 `~/.grok/config.toml`：
+
+```toml
+[mcp_servers.atelier]
+command = "node"
+args = ["/absolute/path/to/atelier-mcp/dist/index.js"]
 ```
 
 ### Claude Code
@@ -218,7 +231,7 @@ npm test
 npm run inspect
 ```
 
-`npm test` 会先构建服务，用一张已知色块图核对抽色和占比，再通过 MCP 客户端和 MCP Inspector 命令行调用全部三个工具。
+`npm test` 会先构建服务，用一张已知色块图核对抽色和占比，再通过真实的 MCP 服务调用全部五个工具，并把每种情绪各测一次。
 
 stdio 服务的日志走 stderr。stdout 留给协议本身。
 

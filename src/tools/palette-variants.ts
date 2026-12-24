@@ -2,8 +2,10 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { parseHex } from "../color/convert.js";
 import { buildVariants } from "../color/harmony.js";
+import { listMoods, matchMoods, MOOD_KEYS, MOODS } from "../color/moods.js";
 import { AtelierError } from "../errors.js";
-import { summarizeVariants } from "../summaries.js";
+import { summarizeCustomMood, summarizeVariants } from "../summaries.js";
+import { MOOD_INPUT_DESCRIPTION, PALETTE_VARIANTS_DESCRIPTION } from "./descriptions.js";
 import { errorResult, okResult } from "./result.js";
 
 export const paletteVariantsInput = {
@@ -12,24 +14,28 @@ export const paletteVariantsInput = {
     .min(1)
     .max(12)
     .describe("Source HEX colors, such as #C45C4A."),
-  mood: z
-    .string()
-    .describe("Mood word, for example restrained, sakura, deep-sea, or warm."),
+  mood: z.string().describe(MOOD_INPUT_DESCRIPTION),
 };
 
 export function paletteVariants(colors: string[], mood: string) {
   if (!mood.trim()) {
-    throw new AtelierError("还没有给我情绪词。可以试试 restrained、sakura、deep-sea 或 warm。");
+    throw new AtelierError(`还没有给我情绪词。可以试试这些：${listMoods()}。`);
   }
   for (const color of colors) parseHex(color);
   const built = buildVariants(colors, mood);
-  const summary = summarizeVariants(built.mood.label, built.variants);
-  return {
+  const result = {
     mood: mood.trim(),
     moodLabel: built.mood.label,
     variants: built.variants,
-    summary,
   };
+  if (built.mood.key === "custom") {
+    return {
+      ...result,
+      availableMoods: MOOD_KEYS.map((key) => ({ key, label: MOODS[key].label })),
+      summary: summarizeCustomMood(mood.trim(), matchMoods(mood)),
+    };
+  }
+  return { ...result, summary: summarizeVariants(built.mood.label, built.variants) };
 }
 
 export function registerPaletteVariants(server: McpServer): void {
@@ -37,8 +43,7 @@ export function registerPaletteVariants(server: McpServer): void {
     "palette_variants",
     {
       title: "Palette variants",
-      description:
-        "Build three palette variants from HEX colors and a mood, using complementary, analogous, and lightness-ladder harmony.",
+      description: PALETTE_VARIANTS_DESCRIPTION,
       inputSchema: paletteVariantsInput,
     },
     async ({ colors, mood }) => {

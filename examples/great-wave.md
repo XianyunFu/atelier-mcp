@@ -49,7 +49,7 @@ Atelier summary: 这张图的主色是浅橄榄（#EFF2DA），约占画面的 3
 
 ## CSS variables
 
-Written by `design_tokens` with format `css` from the lightness-ladder HEX list. Saved in [`examples/great-wave.css`](great-wave.css). Preview: [`preview-great-wave.html`](../preview-great-wave.html). The existing deep-sea preview stays at [`preview.html`](../preview.html).
+Written by `design_tokens` with format `css` from the lightness-ladder HEX list. Saved in [`examples/great-wave.css`](great-wave.css). Preview: [`examples/preview-great-wave.html`](preview-great-wave.html). The existing deep-sea preview stays at [`preview.html`](../preview.html).
 
 ```css
 :root {
@@ -93,7 +93,7 @@ Mobile:
 
 ## review_ui result
 
-`review_ui` checked [`preview-great-wave.html`](../preview-great-wave.html), [`examples/great-wave.css`](great-wave.css), and the screenshots in this folder against the 20 rules from `get_design_rules` ([`rules/design-rules.json`](../rules/design-rules.json)).
+`review_ui` checked [`examples/preview-great-wave.html`](preview-great-wave.html), [`examples/great-wave.css`](great-wave.css), and the screenshots in this folder against the 20 rules from `get_design_rules` ([`rules/design-rules.json`](../rules/design-rules.json)).
 
 Desktop, mobile, and interaction screenshots all returned an empty issue list. Summary: 我按 20 条设计规则看过了，这一稿没有要改的地方。
 

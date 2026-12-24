@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { reviewUi } from "../review/check.js";
+import { REVIEW_UI_DESCRIPTION } from "./descriptions.js";
 import { errorResult, okResult } from "./result.js";
 
 export const reviewUiInput = {
@@ -23,8 +24,7 @@ export function registerReviewUi(server: McpServer): void {
     "review_ui",
     {
       title: "Review UI",
-      description:
-        "Check HTML/CSS and/or a screenshot against the 20 Atelier design rules and return issues with rule ids and fixes.",
+      description: REVIEW_UI_DESCRIPTION,
       inputSchema: reviewUiInput,
     },
     async ({ html, css, screenshot }) => {
