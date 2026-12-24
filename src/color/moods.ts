@@ -113,7 +113,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "粉粉的日系少女樱花",
     aliases: [
       "樱", "樱花", "粉", "粉色", "粉粉", "粉粉的", "粉嫩", "日系", "少女", "少女心", "桃花", "蜜桃", "浪漫", "温柔",
-      "pink", "blossom", "cherry blossom", "romantic", "girly", "japanese",
+      "pink", "blossom", "cherry blossom", "romantic", "girly", "japanese", "soft pink",
     ],
     scenes: {
       complementary: "樱粉配一点远亲的青绿，适合春日活动页，甜而不腻。",
@@ -151,7 +151,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "温暖治愈秋天咖啡",
     aliases: [
       "暖", "暖色", "暖调", "温暖", "温馨", "治愈", "秋天", "秋日", "咖啡", "拿铁", "焦糖", "大地", "陶土", "烟火气",
-      "cozy", "cosy", "healing", "autumn", "fall", "coffee", "latte", "caramel", "earthy", "terracotta",
+      "cozy", "cosy", "healing", "autumn", "fall", "coffee", "latte", "caramel", "earthy", "terracotta", "comforting", "coffee shop",
     ],
     scenes: {
       complementary: "暖陶对上一点冷青，适合餐饮或手作品牌，对比刚好够用。",
@@ -176,7 +176,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "清新春天嫩绿",
     aliases: [
       "清新", "小清新", "清爽", "春天", "春日", "嫩绿", "草绿", "薄荷", "抹茶", "青柠", "有机",
-      "spring", "minty", "mint", "matcha", "lime", "organic", "breezy",
+      "spring", "minty", "mint", "matcha", "lime", "organic", "breezy", "springtime", "leafy green",
     ],
     scenes: {
       complementary: "嫩绿旁边点一抹浅紫，适合健康饮食或春季上新页，点缀只放一处。",
@@ -201,7 +201,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "复古胶片怀旧",
     aliases: [
       "复古", "胶片", "怀旧", "老照片", "旧时光", "港风", "中古", "文艺", "年代感", "泛黄",
-      "retro", "film", "nostalgic", "old school", "analog", "sepia",
+      "retro", "film", "nostalgic", "old school", "analog", "sepia", "old film",
     ],
     scenes: {
       complementary: "旧纸黄对上褪色的蓝，适合唱片、书店和影像展，像冲洗过的老照片。",
@@ -226,7 +226,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "森林自然苔藓",
     aliases: [
       "森林", "自然", "苔藓", "森系", "大自然", "植物", "墨绿", "深绿", "松林", "丛林", "山林", "户外", "露营",
-      "nature", "natural", "moss", "woodland", "jungle", "botanical", "pine", "outdoor",
+      "nature", "natural", "moss", "woodland", "jungle", "botanical", "pine", "outdoor", "mossy",
     ],
     scenes: {
       complementary: "松针绿对上一点浆果色，适合户外品牌和露营手册，提醒色只点一下。",
@@ -276,7 +276,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "海洋海边夏天",
     aliases: [
       "海洋", "海边", "夏天", "夏日", "大海", "海岛", "沙滩", "海浪", "度假", "碧海", "湖水", "泳池",
-      "sea", "beach", "summer", "seaside", "tropical", "turquoise", "aqua", "marine",
+      "sea", "beach", "summer", "seaside", "tropical", "turquoise", "aqua", "marine", "beachy", "summery",
     ],
     scenes: {
       complementary: "浅海青对上珊瑚色，适合度假和夏日活动页，珊瑚只给预订按钮。",
@@ -301,7 +301,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "薰衣草紫色梦幻",
     aliases: [
       "薰衣草", "紫色", "梦幻", "淡紫", "浅紫", "香芋", "紫罗兰", "丁香", "仙气", "朦胧",
-      "dreamy", "purple", "violet", "lilac", "ethereal", "whimsical",
+      "dreamy", "purple", "violet", "lilac", "ethereal", "whimsical", "soft purple",
     ],
     scenes: {
       complementary: "淡紫配一点嫩黄绿，适合香氛和睡眠产品，点缀轻轻带过就好。",
@@ -376,7 +376,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "科技未来数码",
     aliases: [
       "科技", "未来", "数码", "科幻", "智能", "ai", "电光蓝", "极客", "数据", "硬核", "太空", "宇宙",
-      "technology", "futuristic", "digital", "sci fi", "scifi", "space", "saas", "electric blue",
+      "technology", "futuristic", "digital", "sci fi", "scifi", "space", "saas", "electric blue", "techy",
     ],
     scenes: {
       complementary: "电光蓝对上一点琥珀，适合数据大屏和开发者工具，告警色一眼能找到。",
@@ -426,7 +426,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "莫兰迪高级灰雾霾",
     aliases: [
       "莫兰迪", "高级灰", "雾霾", "雾霾蓝", "灰调", "灰粉", "哑光", "静物", "褪色",
-      "dusty", "matte", "faded", "chalky",
+      "dusty", "matte", "faded", "chalky", "hazy",
     ],
     scenes: {
       complementary: "灰陶对上灰青，都掺了灰，适合家居和陶艺品牌，对照在，却不出声。",
@@ -476,7 +476,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "奶油米色燕麦",
     aliases: [
       "奶油", "米色", "米白", "燕麦", "奶白", "杏色", "裸色", "原木", "亚麻", "棉麻", "松弛", "松弛感", "韩系",
-      "creamy", "beige", "ivory", "oat", "nude", "linen",
+      "creamy", "beige", "ivory", "oat", "nude", "linen", "oatmeal",
     ],
     scenes: {
       complementary: "奶油底上落一点雾蓝，适合家居和母婴品牌，整页都要亮。",
@@ -526,7 +526,7 @@ export const MOODS: Record<NamedMood, MoodDefinition> = {
     cue: "冰雪冬天冰川",
     aliases: [
       "冰雪", "冬天", "冬日", "冰川", "冰", "雪", "雪景", "冰蓝", "浅蓝", "淡蓝", "清冷", "通透", "冷色", "空灵",
-      "icy", "winter", "snow", "snowy", "frost", "frosty", "glacier", "arctic", "light blue",
+      "icy", "winter", "snow", "snowy", "frost", "frosty", "glacier", "arctic", "light blue", "wintry",
     ],
     scenes: {
       complementary: "冰蓝里留一点暖杏，适合护肤和医疗产品，干净又不至于冷到人。",

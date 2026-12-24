@@ -86,21 +86,7 @@
 
 ---
 
-## 🌸 示范：杏花 → 樱花
-
-对 agent 说一句话：「提取这幅画的颜色，转成樱花情绪，再写成 CSS 变量。」
-
-Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%、树干 #273026 占 5%），palette_variants 把它变成樱花色系（雾白 #fef4f7、花瓣 #f2dae1、盛开 #c87b94、深樱 #a25371、嫩叶 #9bb196），design_tokens 写成可直接粘贴的 CSS 变量，review_ui 再对照 20 条设计规则检查——它在人看到之前就抓到了一处间距不一致（16px 与 8px）。
-
----
-
 ## 🖼️ 案例展示
-
-### 巨浪 → 克制
-
-![巨浪预览](examples/great-wave-preview-desktop.png)
-
-葛饰北斋的巨浪被收成克制明度阶梯：浪沫 #EEEFE6、雾 #BDC7BD、琥珀 #B69D72、橄榄 #70754D、墨 #2F372F。正文对比度约 10.6:1。完整案例见 [examples/great-wave.md](examples/great-wave.md)。
 
 ### 杏花 → 原色
 
@@ -109,6 +95,12 @@ Atelier 先量出真实色板（天空 #5b8a8c 占 31%、花瓣 #d8dcc0 占 8%�
 梵高的杏花保留画中原色：天空 #55A4A7、海水 #398F98、橄榄 #8D9B78、花瓣 #BDC6AC、叶子 #547760、树皮 #2B402F。预览卡片铺在浅青近白 #F5F8F8 上，页面底是浅青 #EBF1F1；花瓣色只留作小面积标签点缀。完整案例见 [examples/almond-blossom.md](examples/almond-blossom.md)。
 
 梵高博物馆，阿姆斯特丹（梵高基金会）
+
+### 巨浪 → 克制
+
+![巨浪预览](examples/great-wave-preview-desktop.png)
+
+葛饰北斋的巨浪被收成克制明度阶梯：浪沫 #EEEFE6、雾 #BDC7BD、琥珀 #B69D72、橄榄 #70754D、墨 #2F372F。正文对比度约 10.6:1。完整案例见 [examples/great-wave.md](examples/great-wave.md)。
 
 ### 白藤与教堂 → 规则检查
 

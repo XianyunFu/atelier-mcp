@@ -56,6 +56,18 @@ describe("registered tool descriptions", () => {
     for (const [, cue, key] of pairs) assert.equal(resolveMood(cue).key, key, cue);
   });
 
+  it("suggests README phrases that resolve to their own mood", async () => {
+    for (const file of ["README.md", "README-zh-CN.md"]) {
+      const text = await readFile(join(root, file), "utf8");
+      const rows = [...text.matchAll(/^\| `([a-z-]+)` \| ([^|]+) \| [^|]+ \|$/gm)];
+      assert.equal(rows.length, MOOD_KEYS.length, file);
+      for (const [, key, say] of rows) {
+        if (file === "README.md") assert.doesNotMatch(say, /\p{Script=Han}/u, key);
+        for (const phrase of say.split(/, |、/)) assert.equal(resolveMood(phrase).key, key, `${file}: ${phrase}`);
+      }
+    }
+  });
+
   it("lists the same moods in the input schema and both READMEs", async () => {
     for (const key of MOOD_KEYS) assert.ok(moodInput.includes(`${key} (`), `schema: ${key}`);
     for (const file of ["README.md", "README-zh-CN.md"]) {

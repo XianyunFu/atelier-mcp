@@ -50,28 +50,28 @@ Every tool returns structured data **and** a human-readable Chinese summary.
 
 | Mood | Say | Looks like |
 | --- | --- | --- |
-| `restrained` | 克制、高级感、极简 | Low saturation, keeps the source hue |
-| `sakura` | 粉粉的、日系、少女 | Petal pinks |
-| `deep-sea` | 深海、夜晚、神秘 | Night blues, dark and quiet |
-| `warm` | 温暖、治愈、秋天、咖啡 | Clay, amber, coffee |
-| `fresh` | 清新、春天、嫩绿 | New-leaf greens |
-| `vintage` | 复古、胶片、怀旧 | Old paper, mustard, rust, faded teal |
-| `forest` | 森林、自然、苔藓 | Moss to dark pine |
-| `sunset` | 日落、黄昏、晚霞 | Apricot, coral, plum, night blue |
-| `ocean` | 海洋、海边、夏天 | Clear turquoise water |
-| `lavender` | 薰衣草、紫色、梦幻 | Soft purples |
-| `mono` | 黑白、灰、单色 | True neutral grays, no tint |
-| `vivid` | 鲜艳、醒目、活力 | High saturation, keeps the source hue |
-| `tech` | 科技感、未来、数码 | Electric blue on deep space |
-| `neon` | 霓虹、赛博朋克、电音 | Cyan and magenta on near-black |
-| `morandi` | 莫兰迪、高级灰、雾霾 | Dusty pink, sage, haze blue |
-| `macaron` | 马卡龙、可爱、甜美 | Candy pastels in several hues |
-| `cream` | 奶油、米色、燕麦 | Oat, ivory, very light |
-| `luxury` | 奢华、黑金、轻奢 | Black and gold |
-| `ice` | 冰雪、冬天、冰川 | Snow and pale blue |
-| `festive` | 喜庆、过年、春节 | Red and gold |
+| `restrained` | premium, minimal, understated | Low saturation, keeps the source hue |
+| `sakura` | soft pink, cherry blossom, romantic | Petal pinks |
+| `deep-sea` | deep sea, midnight, mysterious | Night blues, dark and quiet |
+| `warm` | cozy, comforting, autumn, coffee shop | Clay, amber, coffee |
+| `fresh` | fresh, springtime, leafy green | New-leaf greens |
+| `vintage` | retro, old film, nostalgic | Old paper, mustard, rust, faded teal |
+| `forest` | woodland, natural, mossy | Moss to dark pine |
+| `sunset` | sunset, dusk, golden hour | Apricot, coral, plum, night blue |
+| `ocean` | ocean, beachy, summery | Clear turquoise water |
+| `lavender` | lavender, soft purple, dreamy | Soft purples |
+| `mono` | black and white, grayscale, monochrome | True neutral grays, no tint |
+| `vivid` | vibrant, bold, eye-catching | High saturation, keeps the source hue |
+| `tech` | techy, futuristic, digital | Electric blue on deep space |
+| `neon` | neon, cyberpunk, synthwave | Cyan and magenta on near-black |
+| `morandi` | Morandi, dusty tones, hazy | Dusty pink, sage, haze blue |
+| `macaron` | candy colors, cute, sweet | Candy pastels in several hues |
+| `cream` | creamy, beige, oatmeal | Oat, ivory, very light |
+| `luxury` | luxurious, black and gold, opulent | Black and gold |
+| `ice` | icy, wintry, glacier | Snow and pale blue |
+| `festive` | festive, Christmas, Chinese New Year | Red and gold |
 
-English synonyms work too, such as cozy, retro, or cyberpunk. A word outside the list still returns a usable custom palette, along with the full list of moods.
+Close synonyms work too, and so do Chinese phrases. A word outside the list still returns a usable custom palette, along with the full list of moods.
 
 ---
 
@@ -85,21 +85,7 @@ Three sentences cover most of the work. Pick the one that matches what you want,
 
 ---
 
-## 🌸 Demo: Almond Blossom → sakura
-
-One sentence to your agent: "Extract the colours from this painting, shift them to a sakura mood, and write CSS variables."
-
-Atelier extracts the real palette (#5b8a8c sky 31%, #d8dcc0 petal 8%, #273026 bark 5%), palette_variants turns it into a sakura family (#fef4f7 mist, #f2dae1 petal, #c87b94 bloom, #a25371 deep, #9bb196 leaf), design_tokens writes ready-to-paste CSS variables, and review_ui checks the result against 20 design rules — it caught a spacing inconsistency (16px vs 8px) before a human saw it.
-
----
-
 ## 🖼️ Examples
-
-### The Great Wave → restrained
-
-![Great Wave preview](https://raw.githubusercontent.com/XianyunFu/atelier-mcp/main/examples/great-wave-preview-desktop.png)
-
-Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7BD, amber #B69D72, olive #70754D, ink #2F372F. Body contrast ≈ 10.6:1. Full case: [examples/great-wave.md](https://github.com/XianyunFu/atelier-mcp/blob/main/examples/great-wave.md)
 
 ### Almond Blossom → original colors
 
@@ -108,6 +94,12 @@ Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7
 Van Gogh's Almond Blossom, kept in its original colors: sky #55A4A7, sea #398F98, olive #8D9B78, petal #BDC6AC, leaf #547760, bark #2B402F. The preview cards sit on pale cyan #F5F8F8 over a pale cyan page #EBF1F1; petal stays a small chip accent. Full case: [examples/almond-blossom.md](https://github.com/XianyunFu/atelier-mcp/blob/main/examples/almond-blossom.md)
 
 Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
+
+### The Great Wave → restrained
+
+![Great Wave preview](https://raw.githubusercontent.com/XianyunFu/atelier-mcp/main/examples/great-wave-preview-desktop.png)
+
+Hokusai's Great Wave, quieted into a restrained ladder: foam #EEEFE6, mist #BDC7BD, amber #B69D72, olive #70754D, ink #2F372F. Body contrast ≈ 10.6:1. Full case: [examples/great-wave.md](https://github.com/XianyunFu/atelier-mcp/blob/main/examples/great-wave.md)
 
 ### Wisteria and church → rules review
 
